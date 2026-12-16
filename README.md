@@ -1,7 +1,5 @@
 # Operations & Knowledge Management Framework
 
-**Business systems design · Operations integration · Process improvement · Change control**
-
 Independent, AI-assisted systems design and implementation project | September 2026–present
 
 ## Business problem
@@ -20,7 +18,7 @@ I designed and operate a modular framework that connects information governance,
 | Continuity and recovery | Two substantial archive recoveries (21,208 and 24,567 lines); the December 13 successor passed a seven-check dry run |
 | Change-impact management | 12 governing records across four owner workspaces updated and read back; a bounded 184-event calendar review found no affected stale requirements requiring an edit |
 
-These figures describe dated, real operating records, not customer deployments or measured financial returns. Workspace packages include different lifecycle stages; the course interfaces are a separate count. [Read the operational case studies](docs/OPERATIONAL_CASE_STUDIES.md) for methods, outcomes and measurement boundaries.
+These figures describe dated, real operating records, not customer deployments or measured financial returns. Workspace packages include different lifecycle stages; the course interfaces are a separate count. [Read the operational case studies](docs/OPERATIONAL_CASE_STUDIES.md) for methods, outcomes and measurement boundaries. [Trace one real change through the source records](docs/REAL_CHANGE_EVIDENCE.md).
 
 ## Solution architecture
 
@@ -53,6 +51,8 @@ The public Python models are representative, AI-assisted implementations of sele
 | [Real operational cases](docs/OPERATIONAL_CASE_STUDIES.md) | Data ingestion, resource conflict analysis, controlled recovery and cross-workspace change management |
 | [A01: Deadline coordination](docs/A01_WORKFLOW.md) | Source conflicts, scheduling capacity, authorization, simulated write and independent read-back |
 | [B01: Context selection and recovery](docs/B01_FAILURE_AND_RECOVERY.md) | A real continuation failure, corrective governance and a bounded executable rule model |
+| [C01: Configuration reconciliation](docs/C01_CONFIGURATION_RECONCILIATION.md) | Preserve valid local decisions, identify conflicting approved changes and check supplied read-back |
+| [Visual walkthrough](docs/VISUAL_WALKTHROUGH.md) | Understand deadline coordination without running code |
 | [Evidence and methodology](docs/EVIDENCE_AND_METHODOLOGY.md) | Measurement definitions, source boundaries and reproducibility |
 
 ### Run the executable examples
@@ -62,9 +62,11 @@ Python **3.10+**, standard library only. No API keys, private records or live ca
 ```bash
 python -m unittest discover -s demos/a01/tests -v
 python -m unittest discover -s demos/b01/tests -v
+python -m unittest discover -s demos/c01/tests -v
 
 python demos/a01/src/a01_simulation.py demos/a01/fixtures/a01_fictional_scenario.json --authorized --commit
 python demos/b01/src/b01_reference_model.py demos/b01/fixtures/b01_synthetic_cases.json
+python demos/c01/src/c01_reconcile.py demos/c01/fixtures/c01_synthetic_case.json
 ```
 
 [![Python tests](https://github.com/ubongbuzzz-dev/operations-knowledge-management-framework/actions/workflows/tests.yml/badge.svg)](https://github.com/ubongbuzzz-dev/operations-knowledge-management-framework/actions/workflows/tests.yml)
@@ -73,4 +75,4 @@ Continuous integration checks compilation, unit and regression tests, four commi
 
 ## Scope and limitations
 
-The real workflow is human-controlled and distributed across tools; it is not a packaged enterprise integration platform. The fictional A01 and B01 examples make particular rules inspectable and reproducible. Real-world outcomes are documented operational checkpoints, not a controlled productivity study. Private source records are deliberately excluded from this repository.
+The real workflow is human-controlled and distributed across tools; it is not a packaged enterprise integration platform. The fictional A01, B01 and C01 examples make particular rules inspectable and reproducible. Real-world outcomes are documented operational checkpoints, not a controlled productivity study. Private source records are deliberately excluded from this repository.
