@@ -1,6 +1,6 @@
-"""A01: a small, in-memory example of deadline and scheduling controls.
+"""A01: check a changed deadline, find time and verify a simulated calendar update.
 
-All inputs are fictional. No calendar API or durable storage is modified.
+Uses synthetic inputs and a calendar held in memory.
 """
 from __future__ import annotations
 
@@ -66,7 +66,7 @@ def _parse_block(block: CalendarBlock) -> tuple[datetime, datetime] | None:
 
 
 def resolve_deadline(sources: list[Source]) -> dict:
-    """Require one unambiguous latest verified owner deadline."""
+    """Select the latest verified owner deadline, or stop if records disagree."""
     if not sources or any(
         not _valid_day(s.deadline) or type(s.revision) is not int or s.revision < 0
         or type(s.verified) is not bool
@@ -110,8 +110,8 @@ def propose_blocks(
     """Fill free intervals on one day without moving existing commitments.
 
     This models a 9 a.m.–6 p.m. deadline-day window, not advance scheduling
-    across multiple days or a verified due time. Inputs must use naive,
-    minute-aligned timestamps; sub-minute values are rejected, not rounded.
+    across multiple days or a verified due time. Inputs use local times without timezone offsets, aligned to whole minutes.
+    Times with nonzero seconds or fractions of seconds are rejected.
     """
     if (
         not _valid_day(day)
@@ -185,7 +185,7 @@ def run_case(
     concurrent_block: CalendarBlock | None = None,
     needed_minutes: int = 120,
 ) -> dict:
-    """Propose, optionally write, then independently read back an in-memory copy."""
+    """Propose work blocks, save when approved and check the saved in-memory calendar."""
     calendar = InMemoryCalendar(existing)
     decision = resolve_deadline([old, new])
     report = {
@@ -212,20 +212,26 @@ def run_case(
     selected = decision["selected"]
     report["current_deadline"] = selected["deadline"]
     report["events"].append(
-        f"Verified owner revision {selected['revision']} selected; old deadline retained as history"
+        f"Selected verified owner revision {selected['revision']}: {selected['deadline']}. "
+        "The original deadline is retained in the report."
     )
     proposed = propose_blocks(
         selected["deadline"], existing, needed_minutes=needed_minutes
     )
     if proposed["status"] != "PROPOSED":
-        report["events"].append("No commitments moved; capacity or input escalated")
+        report["events"].append(
+            "Existing commitments preserved. The work does not fit in the planning window."
+            if proposed["status"] == "INSUFFICIENT_CAPACITY"
+            else "Existing commitments preserved. Check the scheduling inputs."
+        )
         return finish(proposed["status"])
 
     report["proposed_blocks"] = proposed["proposals"]
     if authorized is not True:
-        report["events"].append("No calendar change without authorization")
+        report["events"].append("Approval is required before saving the proposed calendar blocks.")
         return finish("AWAITING_AUTHORIZATION")
     if commit is not True:
+        report["events"].append("Proposal approved; no save requested.")
         return finish("AUTHORIZED_PROPOSAL_ONLY")
 
     staged = [CalendarBlock(**block) for block in proposed["proposals"]]
@@ -237,7 +243,7 @@ def run_case(
 
     observed_before = calendar.read_back()
     if any(overlap(s, e) for s in staged for e in observed_before):
-        report["events"].append("Calendar changed since proposal; commit refused")
+        report["events"].append("A new commitment conflicts with the proposal. The proposed blocks were not saved.")
         return finish("BLOCKED_CONFLICT")
 
     try:
@@ -250,14 +256,14 @@ def run_case(
         actual = calendar.read_back()
         if actual != expected or actual[: len(existing)] != list(existing):
             calendar.write(observed_before)  # Roll back the failed simulation.
-            report["events"].append("In-memory read-back mismatch; write rolled back")
+            report["events"].append("The saved calendar did not match the expected result. The previous state was restored.")
             return finish("WRITE_VERIFICATION_FAILED")
     except SimulatedWriteError:
-        report["events"].append("Simulated write failed; no committed blocks reported")
+        report["events"].append("The simulated save failed. No proposed blocks were added.")
         return finish("WRITE_FAILED_NO_COMMIT")
 
     report["committed_blocks"] = [asdict(block) for block in actual[len(observed_before) :]]
-    report["events"].append("In-memory calendar write read back and matched exactly")
+    report["events"].append("The saved in-memory calendar matches the expected result exactly.")
     return finish("SYNTHETIC_COMMIT_VERIFIED")
 
 
@@ -274,11 +280,11 @@ def load_fixture(path: str):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("fixture")
-    parser.add_argument("--authorized", action="store_true")
-    parser.add_argument("--commit", action="store_true")
-    parser.add_argument("--write-fail", action="store_true")
-    parser.add_argument("--readback-fail", action="store_true")
+    parser.add_argument("fixture", help="Path to the sample JSON input")
+    parser.add_argument("--authorized", action="store_true", help="Approve the proposed change")
+    parser.add_argument("--commit", action="store_true", help="Save the approved blocks in memory")
+    parser.add_argument("--write-fail", action="store_true", help="Simulate a failed save")
+    parser.add_argument("--readback-fail", action="store_true", help="Simulate an incorrect saved result")
     args = parser.parse_args()
     old_source, new_source, calendar_blocks, needed_minutes = load_fixture(args.fixture)
     print(
