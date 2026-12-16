@@ -24,7 +24,7 @@ When changing a configuration, I compare the last accepted version, the current 
 
 **Purpose:** Turn long-term goals into coordinated work that fits actual capacity.
 
-I designed a professional-development program spanning technical and business foundations, career readiness, communication and portfolio projects. The original November design covered 23 discussion parts and evaluated 44 proposed initiatives. I classified initiatives by priority, value, prerequisites, feasibility and readiness, with conditional or deferred work kept distinct from active commitments.
+I designed a professional-development program spanning technical and business foundations, career readiness, communication and portfolio projects. The November design evaluated 44 proposed initiatives and organized them into a coordinated program. I classified initiatives by priority, value, prerequisites, feasibility and readiness, with conditional or deferred work kept distinct from active commitments.
 
 A central roadmap establishes the order and purpose of the work. Dedicated workspaces manage their own execution, evidence and stopping points. Requirements pass to scheduling only when appropriate; changing a goal does not automatically start the associated project. This allows the program to adapt to academic demands and available time without losing its long-term direction.
 
@@ -46,7 +46,7 @@ I developed a Global Research, Evidence, Tool Selection and Execution Standard. 
 
 For complex work, I compare AI-only, combined AI/external-tool and external-first approaches by outcome quality, reliability, independent skill development, time and cost, privacy, accessibility and transferability. This directs work to the most suitable environment instead of automatically using one platform for every task.
 
-The same approach supports opportunity screening, independent research, project selection and deliverable evaluation. The user retains control of application and commitment decisions.
+The same approach supports opportunity screening, independent research, project selection and deliverable evaluation. I retain control of application and commitment decisions.
 
 ## 6. Governance, quality assurance and continuous improvement
 
@@ -92,4 +92,4 @@ The December 13 requirements change demonstrates how these learning systems conn
 
 The shared architecture lets each domain retain the requirements specific to its work. The public cases provide representative evidence of its application.
 
-[Architecture](ARCHITECTURE.md) · [Operational cases](OPERATIONAL_CASE_STUDIES.md) · [README](../README.md)
+[Operating records](OPERATING_RECORDS.md) · [Architecture](ARCHITECTURE.md) · [Operational cases](OPERATIONAL_CASE_STUDIES.md) · [README](../README.md)
