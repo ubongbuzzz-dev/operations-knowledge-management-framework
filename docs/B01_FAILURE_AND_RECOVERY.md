@@ -28,7 +28,7 @@ The [Python model](../demos/b01/src/b01_reference_model.py) applies these rules 
 
 ## Interpreting the output
 
-The output uses these topic identifiers: `UCP_VALIDATION` means protocol validation; `APG_POST_DESIGN_EXECUTION` means the earlier professional-development work checkpoint; `SCHEDULER_HANDOFF_STATUS` means the scheduling handoff review. Other supplied context labels identify selected checkpoints.
+The output retains stable topic identifiers for automated checks and includes a readable `topic_label` for each recognized topic. For example, `APG_POST_DESIGN_EXECUTION` appears alongside **Earlier professional-development work**. The notes explain whether the result requires review, matches supplied approval, identifies a new request or needs clarification. [See saved example results](../demos/b01/results/synthetic_run.json).
 
 The model checks the authorized topic and action against the selected topic and requested action. Both must match before it reports permission to proceed. Otherwise, it permits review only. It uses supplied authorization records; classifying a new request simply identifies it as new work.
 
