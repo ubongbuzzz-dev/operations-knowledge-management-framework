@@ -6,6 +6,26 @@ I designed and operate an AI-assisted management system that connects academic o
 
 The framework addresses a recurring business problem: when information is scattered across systems, a change in one place can leave other teams or processes working from outdated instructions. Work gets duplicated, decisions are lost, deadlines conflict and reported progress can differ from actual results. I built shared controls and specialized workspaces to address those failures while retaining clear responsibility for each area of work.
 
+## At a glance
+
+| **15 workspace packages** | **334 source records** | **12 verified updates** |
+| --- | --- | --- |
+| 90 core documents across seven domains | Eight courses; dates and timestamps classified and validated | Four workspaces; prior decisions preserved |
+
+**Start with:** [System architecture](docs/ARCHITECTURE.md) · [Actual operating artifacts](docs/OPERATING_ARTIFACTS.md) · [Real case studies](docs/OPERATIONAL_CASE_STUDIES.md) · [Executable examples](#reproducible-python-demonstrations)
+
+```mermaid
+flowchart LR
+    S["Original sources and research"] --> W["Specialized workspaces"]
+    U["My decisions and shared rules"] --> W
+    W --> C["Central planning and coordination"]
+    C --> T["Scheduling and delegated tools"]
+    T --> V["Verify results and update records"]
+    V --> W
+```
+
+Specialized workspaces manage their own requirements and progress. Central coordination resolves shared priorities, dependencies and scheduling. I retain authority over consequential decisions and external changes. The tools exchange structured records and defined handoffs.
+
 ## Scale and results
 
 | Area | Documented operational result |
@@ -18,6 +38,7 @@ The framework addresses a recurring business problem: when information is scatte
 | Change management | Updated and verified 12 records across four workspaces, preserving all 871,101 prior bytes; reviewed 184 calendar events and established that no additional schedule edits were needed. |
 | Program management | Designed a professional-development program with a 44-item initiative inventory, priorities, dependencies, specialized learning tracks and capacity-based progression. |
 | Cross-tool quality assurance | Coordinated three role-specific document pairs across AI platforms; verified content, rendering, links and version integrity before promoting six approved files. |
+| Technical validation | Three executable Python models with regression tests, checked outputs and automated testing on Python 3.10 and 3.12. |
 
 These are documented operating results and design achievements. The December 14 inventory includes workspaces at different stages. [Read the cases and measurement details](docs/OPERATIONAL_CASE_STUDIES.md) · [Evidence register](docs/EVIDENCE_AND_METHODOLOGY.md).
 
@@ -36,25 +57,6 @@ These are documented operating results and design achievements. The December 14 
 
 [Explore all eight capabilities](docs/OPERATING_CAPABILITIES.md) · [System architecture](docs/ARCHITECTURE.md)
 
-## How the system works
-
-```mermaid
-flowchart TD
-    U["Objectives and decisions"] --> G["Shared operating rules"]
-    X["Source records and external evidence"] --> O["Specialized workspaces and current records"]
-    G --> O
-    O --> P["Plan work, evaluate options and identify dependencies"]
-    P --> A{"Action approved?"}
-    A -->|No| Q["Return proposal"]
-    A -->|Yes| T["Execute through the appropriate tool"]
-    T --> V["Check the actual result"]
-    V --> O
-    V --> I["Correct failures and improve rules"]
-    I --> G
-```
-
-I am the system's decision owner. Specialized workspaces manage their own requirements and progress, while central coordination resolves shared priorities and scheduling. The tools interact through structured records and defined handoffs, with explicit approval for consequential changes.
-
 ## My role
 
 I identified the operating problems, defined requirements and success criteria, designed the architecture and workflows, selected tools, directed AI-assisted implementation, tested outcomes, diagnosed failures and corrected controls. I manage releases, approve changes and operate the framework as new requirements arise.
@@ -66,6 +68,7 @@ I identified the operating problems, defined requirements and success criteria, 
 | [Operating capabilities](docs/OPERATING_CAPABILITIES.md) | The complete management system, its components and practical uses. |
 | [Architecture](docs/ARCHITECTURE.md) | Responsibilities, information structure, data flows and tool integration. |
 | [Operational case studies](docs/OPERATIONAL_CASE_STUDIES.md) | Real examples of data integration, recovery, release management, cross-platform coordination, program design and quality improvement. |
+| [Operating artifacts](docs/OPERATING_ARTIFACTS.md) | Source-grounded examples of records, handoffs, program decisions, quality checks and portable configurations. |
 | [Real change-management evidence](docs/REAL_CHANGE_EVIDENCE.md) | Selected original records tracing one change from approval to verification. |
 | [Evidence and methodology](docs/EVIDENCE_AND_METHODOLOGY.md) | Dated sources, measurements, verification methods and test scope. |
 
@@ -96,4 +99,4 @@ python demos/c01/src/c01_reconcile.py demos/c01/fixtures/c01_synthetic_case.json
 
 GitHub Actions checks compilation, unit and regression tests, saved output snapshots and all three example commands on Python 3.10 and 3.12.
 
-The operating system itself uses AI platforms, structured documents, native execution tools and human-controlled handoffs. The case studies and selected source excerpts describe real operations; the executable models demonstrate specific rules separately. Original private records remain outside the repository.
+The management framework operates across AI platforms, structured documents, native execution tools and human-controlled handoffs. The case studies and selected source excerpts describe real operations; the executable models demonstrate specific rules separately. Original private records remain outside the repository.
