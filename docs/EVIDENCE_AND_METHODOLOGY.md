@@ -1,28 +1,36 @@
 # Evidence, methodology, and privacy-safe operational excerpts
 
-This project combines **real operating records** with two **fictional Python models**. Keeping those evidence types separate is central to its design.
+This project combines real operating records with two fictional Python models. Keeping these evidence types separate is central to its design.
 
-## What was real
+## Evidence register
 
-- I designed and used structured operating records and change/continuation rules across **eight academic workstreams** and related projects, as documented in the project's operating history.
-- A real November 4, 2026 continuation incident was investigated: the conversation history existed, but the assistant selected the wrong work to resume. A corrective source record documented both the observed failure and a revised interpretation/authorization rule.
-- The governing continuity system maintains distinct **current state**, **decision/source history**, and **original evidence** records. A migration handoff also preserves source boundaries and unresolved statuses.
+| Evidence | Recorded result | Boundary |
+|---|---|---|
+| December 14 workspace inventory | 15 standardized packages; six core continuity documents each (90 total) | Documented minimum footprint, including different lifecycle stages; not 15 simultaneously active production deployments |
+| October 13 calendar export and normalization record | 334 unique events: 296 assignment-type, 38 course-calendar-type; 308 date-only, 26 literal timestamps | Dated source snapshot across eight courses; not an assignment-completion count |
+| October 21 calendar verification register | 292 active events, including 288 timed and four local-date/all-day markers; zero unintended executable timed overlaps | Bounded audit through November 22 after reconciliation; not a permanent guarantee or completed-work measure |
+| November 4 recovery and release records | 21,208-line archive recovered; three installed governing files read back and matched | Historical recorded operational evidence; wrong context selection was subsequently diagnosed |
+| December 13 recovery and activation records | 24,567-line archive; accepted independent seven-check dry run | Dated recovery and handoff verification, not general reliability testing |
+| December 13 cross-owner change and downstream review | 12 governing records updated across four owners; 184 calendar events reviewed, including 26 relevant entries; zero affected stale requirements found | Scoped dependency assessment; no calendar edits required in that reviewed window |
+| Public A01 and B01 fixtures and tests | Reproducible rule behavior and injected failure cases | Synthetic inputs and local state; not live calendar, production integration or productivity evidence |
 
-Those records are maintained outside this public repository because they contain personal, academic, and operational material. The following excerpts intentionally expose only project-relevant portions.
+The first six rows summarize internal inventory, audit, release and recovery records. They are historical documented findings, not independent third-party certification. The original records remain private because they include personal and operational material. No private data is necessary to reproduce the public models.
+
+[Operational case studies](OPERATIONAL_CASE_STUDIES.md) explain the decisions and methods behind these counts.
 
 ## Small excerpts from real records
 
-**HOT — actual current-state record (November 2026).** A project-status entry records the scope of the **21 local tests reported at an earlier publication checkpoint**:
+**HOT — actual current-state record (November 2026).** A project-status entry records the scope of the 21 local tests reported at an earlier publication checkpoint:
 
 > “21 earlier passing local synthetic tests, not proof of real-world productivity or independently tested live recovery.”
 
-This excerpt is drawn from a longer private status record. The current repository's automated test results are independently visible through GitHub Actions.
+This is an earlier checkpoint rather than the current test count. The repository's workflow results are visible in GitHub Actions.
 
-**WARM — the November 4 correction.** The recorded earlier behavior was to select another workstream after a request to return to work *before* a protocol discussion. The corrective decision states:
+**WARM — the November 4 correction.** The recorded behavior was to select another workstream after a request to return to work before a protocol discussion. The corrective decision states:
 
 > A bare “continue where we left off” must use the user's *immediate conversational referent*, not blindly select the newest line of the historical source.
 
-The behavioral description is a privacy-safe summary; the quoted corrective sentence is from the dated source. It connects an **observed wrong selection** to the **explicit corrective rule** introduced in response.
+The behavioral description is a privacy-safe summary; the quoted corrective sentence is from the dated source.
 
 **Handoff — field structure from the governing protocol.** A source-fidelity handoff carries:
 
@@ -35,19 +43,22 @@ Current owner/source map and relevant evidence links
 Capture boundary: SEALED or UNSEALED, with limitations
 ```
 
-This outlines the actual handoff fields while keeping populated private records confidential.
+This outlines the actual handoff fields without exposing populated private records.
 
-## What the Python examples establish
+## Reproducible technical evidence
 
-| Evidence | Verified or documented finding | Evidence scope |
-|---|---|---|
-| [A01 fictional fixtures and tests](../demos/a01/tests/test_a01.py) | Source conflict, scheduling capacity, authorization, in-memory read-back and fault-handling logic can be tested locally | Local in-memory state, synthetic scheduling cases, and injected faults |
-| [B01 independent wording cases](../demos/b01/fixtures/b01_synthetic_cases.json) | The bounded rule model is checked against independently specified continuation decisions | Specified language cases and expected outcomes |
-| November 4 incident and corrected source guidance | A real failure was analyzed and specific governance rules were changed | Dated incident and correction; subsequent effectiveness evaluated separately |
-| Real HOT/WARM/handoff records | A layered information and source-governance structure was maintained and applied | Operational records and documented status distinctions |
+| Evidence | What can be verified |
+|---|---|
+| [A01 tests](../demos/a01/tests/test_a01.py) | Source conflict, scheduling capacity, approval, in-memory read-back and injected faults |
+| [B01 wording cases](../demos/b01/fixtures/b01_synthetic_cases.json) | Bounded context selection and action scope against specified expected decisions |
+| [CI workflow](../.github/workflows/tests.yml) | Compilation, tests, four JSON snapshots and example execution on Python 3.10 and 3.12 |
 
-The model tests use Python 3.10+ and the standard library. [Run instructions and GitHub Actions status are in the README](../README.md).
+Run the examples using the [README instructions](../README.md). A passing test establishes behavior under the included conditions only; it does not establish reliability of a language model or an external integration.
 
-## Design and implementation
+## Ownership and limits
 
-I identified recurring coordination failures, translated them into requirements, designed the information architecture and owner boundaries, established status and verification controls, and refined the framework after examining real failures. The A01 and B01 examples demonstrate two key mechanisms: authorized deadline coordination and correct recovery of conversation context.
+I own the problem definition, requirements, architecture and workflow decisions, implementation direction, acceptance criteria, testing requirements, defect identification, corrective feedback and ongoing operation. Implementation and operational analysis use AI assistance. The public cases do not establish independently authored software or full enterprise deployment.
+
+No claim is made about measured ROI, customer adoption, time savings, enterprise scale or causality. Historical counts are retained with their dates and denominators. Private transcripts, calendars, personal identifiers, credentials and populated operational records are not included in these case studies.
+
+[Architecture](ARCHITECTURE.md) · [Project README](../README.md)
