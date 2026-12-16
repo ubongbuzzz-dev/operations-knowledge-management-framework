@@ -144,7 +144,9 @@
       "name": "explicitly scoped authorization",
       "request": "Go back to what we were doing before the protocol discussion",
       "context": {
-        "action_authorized": true
+        "authorized_topic": "APG_POST_DESIGN_EXECUTION",
+        "authorized_action": "review_approved_plan",
+        "requested_action": "review_approved_plan"
       },
       "expected_status": "CONTEXT_RESOLVED",
       "expected_topic": "APG_POST_DESIGN_EXECUTION",
