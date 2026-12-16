@@ -1,0 +1,30 @@
+{
+  "proposal": {
+    "status": "PROPOSAL_READY",
+    "changes": [
+      {
+        "field": "data_source",
+        "from": {
+          "present": true,
+          "value": "legacy_source"
+        },
+        "to": {
+          "present": true,
+          "value": "public_dataset"
+        }
+      }
+    ],
+    "conflicts": [],
+    "candidate": {
+      "data_source": "public_dataset",
+      "review_required": true,
+      "local_checkpoint": "checkpoint_2",
+      "weekly_hours": 3,
+      "local_exception": "preserve"
+    }
+  },
+  "verification": {
+    "status": "READBACK_MATCH",
+    "mismatched_fields": []
+  }
+}
