@@ -82,7 +82,7 @@ A cross-platform context package instead carries relevant requirements, source e
 | Excel, Word, PowerPoint and other selected tools | Produce and inspect deliverables in the environments suited to their actual use. |
 | GitHub and Python | Versioned public reference models, test inputs, reproducible results and automated checks. |
 
-The connections operate through structured records, native tool capabilities and human-controlled handoffs.
+I connect these tools through shared records, clear responsibilities and defined procedures for transferring work. [See representative operating artifacts](OPERATING_ARTIFACTS.md).
 
 ## Change control
 
