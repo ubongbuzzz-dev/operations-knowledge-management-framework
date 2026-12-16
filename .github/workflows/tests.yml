@@ -60,6 +60,16 @@ jobs:
                   ["demos/b01/src/b01_reference_model.py",
                    "demos/b01/fixtures/b01_synthetic_cases.json"],
               ),
+              (
+                  "demos/c01/results/reconciled_result.json",
+                  ["demos/c01/src/c01_reconcile.py",
+                   "demos/c01/fixtures/c01_synthetic_case.json"],
+              ),
+              (
+                  "demos/c01/results/conflict_result.json",
+                  ["demos/c01/src/c01_reconcile.py",
+                   "demos/c01/fixtures/c01_conflict_case.json"],
+              ),
           ]
           for path, command in checks:
               output = subprocess.check_output([sys.executable, *command], text=True)
