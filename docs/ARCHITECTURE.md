@@ -1,6 +1,6 @@
 # Architecture | How the management system works
 
-I designed a decentralized operating system: shared rules and a central coordination layer connect specialized AI-assisted workspaces, while each workspace maintains responsibility for its own requirements and evidence. A workspace owner is the designated part of the system responsible for an area of work; I retain final decision and approval authority.
+I designed a decentralized operating environment: shared rules and a central coordination layer connect specialized AI-assisted workspaces, while each workspace maintains responsibility for its own requirements and evidence. A workspace owner is the designated part of the system responsible for an area of work; I retain final decision and approval authority.
 
 ## System structure
 
