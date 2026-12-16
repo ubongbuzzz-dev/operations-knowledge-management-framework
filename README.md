@@ -6,6 +6,29 @@ I designed and operate an AI-assisted management system that connects academic o
 
 The framework addresses a recurring business problem: when information is scattered across systems, a change in one place can leave other teams or processes working from outdated instructions. Work gets duplicated, decisions are lost, deadlines conflict and reported progress can differ from actual results. I built shared controls and specialized workspaces to address those failures while retaining clear responsibility for each area of work.
 
+**At a glance:** 15 workspace packages · 90 core documents · 7 operating domains · 8 course demand interfaces
+
+[How the system works](#how-the-system-works) · [Actual operating records](docs/OPERATING_RECORDS.md) · [Eight case studies](docs/OPERATIONAL_CASE_STUDIES.md) · [Run the demonstrations](#reproducible-python-demonstrations)
+
+## How the system works
+
+```mermaid
+flowchart TD
+    U["Objectives and decisions"] --> G["Shared operating rules"]
+    X["Source records and external evidence"] --> O["Specialized workspaces and current records"]
+    G --> O
+    O --> P["Plan work, evaluate options and identify dependencies"]
+    P --> A{"Action approved?"}
+    A -->|No| Q["Return proposal"]
+    A -->|Yes| T["Execute through the appropriate tool"]
+    T --> V["Check the actual result"]
+    V --> O
+    V --> I["Correct failures and improve rules"]
+    I --> G
+```
+
+I am the system's decision owner. Specialized workspaces manage their own requirements and progress, while central coordination resolves shared priorities and scheduling. The tools interact through structured records and defined handoffs, with explicit approval for consequential changes.
+
 ## Scale and results
 
 | Area | Documented operational result |
@@ -13,7 +36,7 @@ The framework addresses a recurring business problem: when information is scatte
 | System design | 15 standardized workspace packages across seven operational domains, with 90 core documents; eight separate course demand interfaces connect to scheduling. |
 | Data integration | Processed 334 unique Canvas calendar entries across eight courses, classified date-only and timed records, retained source identifiers and checked snapshot integrity. |
 | Resource management | Coordinated a 22-credit academic workload, approximately 40 hours of weekly employment, leadership and professional development; audited 292 calendar events to zero unintended timed scheduling conflicts in the October 21 verification window. |
-| Continuity and recovery | Restored two archives of 21,208 and 24,567 lines; the second recovery preserved over 3 MB of prior record content and passed seven activation checks. |
+| Continuity and recovery | Restored two archives of 21,208 and 24,567 lines; the second recovery preserved over 3 MB of prior record content and passed a seven-check dry run before activation. |
 | Controlled releases | Upgraded three shared governing documents with SHA-256 read-back verification, rollback copies and backward-compatible file locations. |
 | Change management | Updated and verified 12 records across four workspaces, preserving all 871,101 prior bytes; reviewed 184 calendar events and established that no additional schedule edits were needed. |
 | Program management | Designed a professional-development program with a 44-item initiative inventory, priorities, dependencies, specialized learning tracks and capacity-based progression. |
@@ -36,25 +59,6 @@ These are documented operating results and design achievements. The December 14 
 
 [Explore all eight capabilities](docs/OPERATING_CAPABILITIES.md) · [System architecture](docs/ARCHITECTURE.md)
 
-## How the system works
-
-```mermaid
-flowchart TD
-    U["Objectives and decisions"] --> G["Shared operating rules"]
-    X["Source records and external evidence"] --> O["Specialized workspaces and current records"]
-    G --> O
-    O --> P["Plan work, evaluate options and identify dependencies"]
-    P --> A{"Action approved?"}
-    A -->|No| Q["Return proposal"]
-    A -->|Yes| T["Execute through the appropriate tool"]
-    T --> V["Check the actual result"]
-    V --> O
-    V --> I["Correct failures and improve rules"]
-    I --> G
-```
-
-I am the system's decision owner. Specialized workspaces manage their own requirements and progress, while central coordination resolves shared priorities and scheduling. The tools interact through structured records and defined handoffs, with explicit approval for consequential changes.
-
 ## My role
 
 I identified the operating problems, defined requirements and success criteria, designed the architecture and workflows, selected tools, directed AI-assisted implementation, tested outcomes, diagnosed failures and corrected controls. I manage releases, approve changes and operate the framework as new requirements arise.
@@ -64,6 +68,7 @@ I identified the operating problems, defined requirements and success criteria, 
 | Start here | What you will find |
 |---|---|
 | [Operating capabilities](docs/OPERATING_CAPABILITIES.md) | The complete management system, its components and practical uses. |
+| [Operating records](docs/OPERATING_RECORDS.md) | Concrete examples of requirements, delegation, planning, verification and recovery. |
 | [Architecture](docs/ARCHITECTURE.md) | Responsibilities, information structure, data flows and tool integration. |
 | [Operational case studies](docs/OPERATIONAL_CASE_STUDIES.md) | Real examples of data integration, recovery, release management, cross-platform coordination, program design and quality improvement. |
 | [Real change-management evidence](docs/REAL_CHANGE_EVIDENCE.md) | Selected original records tracing one change from approval to verification. |
@@ -94,6 +99,6 @@ python demos/c01/src/c01_reconcile.py demos/c01/fixtures/c01_synthetic_case.json
 
 [![Python tests](https://github.com/ubongbuzzz-dev/operations-knowledge-management-framework/actions/workflows/tests.yml/badge.svg)](https://github.com/ubongbuzzz-dev/operations-knowledge-management-framework/actions/workflows/tests.yml)
 
-GitHub Actions checks compilation, unit and regression tests, saved output snapshots and all three example commands on Python 3.10 and 3.12.
+GitHub Actions checks compilation, unit and regression tests, six saved output snapshots and all three example commands on Python 3.10 and 3.12.
 
-The operating system itself uses AI platforms, structured documents, native execution tools and human-controlled handoffs. The case studies and selected source excerpts describe real operations; the executable models demonstrate specific rules separately. Original private records remain outside the repository.
+The management framework operates across AI platforms, structured documents, native execution tools and human-controlled handoffs. The case studies and selected source excerpts describe real operations; the executable models demonstrate specific rules separately. Original private records remain outside the repository.
