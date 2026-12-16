@@ -60,8 +60,10 @@ def _parse_block(block: CalendarBlock) -> tuple[datetime, datetime] | None:
         if not all(isinstance(value, str) and re.fullmatch(timed, value)
                    for value in (block.start, block.end)):
             return None
-        start = datetime.fromisoformat(block.start)
-        end = datetime.fromisoformat(block.end)
+        # The format check above permits only zero seconds and zero fractions.
+        # Parse through the minute for consistent behavior on Python 3.10+.
+        start = datetime.fromisoformat(block.start[:16])
+        end = datetime.fromisoformat(block.end[:16])
         if (
             start.tzinfo is not None or end.tzinfo is not None or start >= end
             or start.second or end.second or start.microsecond or end.microsecond
