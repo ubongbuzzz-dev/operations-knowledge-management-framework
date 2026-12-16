@@ -1,6 +1,6 @@
 # Evidence, methodology, and privacy-safe operational excerpts
 
-This project combines real operating records with two fictional Python models. Keeping these evidence types separate is central to its design.
+This project combines real operating records with three fictional Python models. Keeping these evidence types separate is central to its design.
 
 ## Evidence register
 
@@ -12,7 +12,7 @@ This project combines real operating records with two fictional Python models. K
 | November 4 recovery and release records | 21,208-line archive recovered; three installed governing files read back and matched | Historical recorded operational evidence; wrong context selection was subsequently diagnosed |
 | December 13 recovery and activation records | 24,567-line archive; accepted independent seven-check dry run | Dated recovery and handoff verification, not general reliability testing |
 | December 13 cross-owner change and downstream review | 12 governing records updated across four owners; 184 calendar events reviewed, including 26 relevant entries; zero affected stale requirements found | Scoped dependency assessment; no calendar edits required in that reviewed window |
-| Public A01 and B01 fixtures and tests | Reproducible rule behavior and injected failure cases | Synthetic inputs and local state; not live calendar, production integration or productivity evidence |
+| Public A01, B01 and C01 fixtures and tests | Reproducible rule behavior and injected failure cases | Synthetic inputs and local state; not live calendar, production integration or productivity evidence |
 
 The first six rows summarize internal inventory, audit, release and recovery records. They are historical documented findings, not independent third-party certification. The original records remain private because they include personal and operational material. No private data is necessary to reproduce the public models.
 
@@ -20,11 +20,7 @@ The first six rows summarize internal inventory, audit, release and recovery rec
 
 ## Small excerpts from real records
 
-**HOT — actual current-state record (November 2026).** A project-status entry records the scope of the 21 local tests reported at an earlier publication checkpoint:
-
-> “21 earlier passing local synthetic tests, not proof of real-world productivity or independently tested live recovery.”
-
-This is an earlier checkpoint rather than the current test count. The repository's workflow results are visible in GitHub Actions.
+**Coherent real evidence chain.** [December 13 change-management evidence](REAL_CHANGE_EVIDENCE.md) provides short source-grounded excerpts from current state, demand, operating rules, the governing change-preservation rule and the verification receipt. It traces one authorized change rather than relying on a historical test-count quotation.
 
 **WARM — the November 4 correction.** The recorded behavior was to select another workstream after a request to return to work before a protocol discussion. The corrective decision states:
 
@@ -51,6 +47,7 @@ This outlines the actual handoff fields without exposing populated private recor
 |---|---|
 | [A01 tests](../demos/a01/tests/test_a01.py) | Source conflict, scheduling capacity, approval, in-memory read-back and injected faults |
 | [B01 wording cases](../demos/b01/fixtures/b01_synthetic_cases.json) | Bounded context selection and action scope against specified expected decisions |
+| [C01 tests](../demos/c01/tests/test_c01.py) | Three-way delta, conflict blocking, preservation and supplied read-back comparison |
 | [CI workflow](../.github/workflows/tests.yml) | Compilation, tests, four JSON snapshots and example execution on Python 3.10 and 3.12 |
 
 Run the examples using the [README instructions](../README.md). A passing test establishes behavior under the included conditions only; it does not establish reliability of a language model or an external integration.
