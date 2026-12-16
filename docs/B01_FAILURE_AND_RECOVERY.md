@@ -18,12 +18,19 @@ The excerpt documents a corrective operating rule established after the observed
 |---|---|
 | Names a particular point in conversation history | Resolve that point; default to review, not external action |
 | Says **before** a protocol discussion | Select the earlier work checkpoint |
+| Contains both before and after protocol anchors | Ask for clarification; no action |
 | Says **after** a protocol discussion | Use a known post-protocol checkpoint, otherwise clarify—never silently substitute *before* |
 | Names a scheduler handoff | Return the distinct scheduler status topic |
 | Says “continue” without a clear referent | Use a uniquely selected current context or ask which one |
 | Makes a **new** request such as “Update my resume” | Classify as new work, not “resume the old conversation” |
 
 The companion [Python decision model](../demos/b01/src/b01_reference_model.py) deliberately uses a few bounded textual rules. It demonstrates **explicit decision precedence and action scope** through a bounded set of request types. The independent [plain-language fixture](../demos/b01/fixtures/b01_synthetic_cases.json) includes the incident's natural wording, challenging before/after variations, ambiguous references, and new-task false positives.
+
+## Interpreting the output
+
+The historical labels are bounded case identifiers: `UCP_VALIDATION` means protocol validation; `APG_POST_DESIGN_EXECUTION` means the earlier professional-development work checkpoint; `SCHEDULER_HANDOFF_STATUS` means the scheduling handoff review. Other supplied context labels identify selected checkpoints.
+
+The structured context can carry an authorized topic, authorized action and requested action. Permission is reported only when both topic and action match; otherwise a resolved historical request is review-only. This model does not infer actual authorization from text or perform actions. New-request classification is routing only, not approval for execution.
 
 ## What the evidence establishes
 
