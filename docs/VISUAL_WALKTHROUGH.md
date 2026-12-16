@@ -1,14 +1,14 @@
 # Visual walkthrough | From changed requirement to verified result
 
-This reader-facing walkthrough presents the existing fictional A01 fixture and the model's recorded output states. It does not connect to a live calendar.
+Follow the A01 synthetic scheduling example without running Python. The links below show the model's saved outputs.
 
-## 1. Determine the authoritative deadline
+## 1. Confirm which deadline is current
 
 | Previous owner revision | New verified owner revision |
 |---|---|
 | November 20, 2026 | November 18, 2026 |
 
-The earlier deadline stays in history. Conflicting or unverified newer owner revisions prevent promotion.
+The earlier deadline stays in the decision history. If a newer owner update is unverified or competing current versions disagree, the model stops for review.
 
 ## 2. Find the two required hours
 
@@ -31,14 +31,14 @@ gantt
 | 9–11 a.m. | Existing commitment |
 | 11 a.m.–noon | Proposed work |
 | Noon–1 p.m. | Proposed work |
-| 1–2 p.m. | Unallocated |
+| 1–2 p.m. | Available |
 | 2–4 p.m. | Existing commitment |
-| 4–5 p.m. | Unallocated |
+| 4–5 p.m. | Available |
 | 5–6 p.m. | Existing commitment |
 
-The model searches only the 9 a.m.–6 p.m. deadline-day window. It does not know an actual due hour.
+The example uses a 9 a.m.–6 p.m. planning window on November 18, without a specific due hour.
 
-## 3. Keep authorization, write result and task completion distinct
+## 3. Check approval, scheduling and task status separately
 
 | Scenario | Calendar decision | Task status |
 |---|---|---|
@@ -46,8 +46,8 @@ The model searches only the 9 a.m.–6 p.m. deadline-day window. It does not kno
 | [Authorized simulated commit](../demos/a01/results/authorized_synthetic_result.json) | In-memory write read back and matched | Not completed |
 | [Injected write failure](../demos/a01/results/synthetic_write_failure.json) | Write failed; no committed blocks | Not completed |
 
-Each link opens the committed JSON output checked by the automated workflow. See [A01](A01_WORKFLOW.md) for additional fault cases, including read-back corruption and a new conflicting commitment after planning.
+Each link opens a saved JSON result checked by the automated tests. See [A01](A01_WORKFLOW.md) for additional failure scenarios, including an incorrect saved result and a new conflicting commitment.
 
-The distinction is the project's business point: a verified scheduling operation is not proof of completed work.
+The calendar can confirm that work has been scheduled. The project owner separately confirms whether the work is complete.
 
 [Back to README](../README.md)
