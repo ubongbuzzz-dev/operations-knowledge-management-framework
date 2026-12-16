@@ -75,7 +75,7 @@ In November, the assistant still selected the wrong task despite having the sour
 
 **Problem.** Technical learning, professional development and project ambitions competed with a demanding academic workload, employment and leadership obligations. A list of desirable activities alone could not establish a feasible sequence or reliable progress.
 
-**What I did.** I designed a professional-development roadmap that spans technical foundations, business capabilities, career readiness, communication and portfolio projects. The November foundational design covered 23 discussion parts and evaluated 44 proposed initiatives, assigning priorities and conditional stages based on prerequisites, opportunity value and actual capacity. Separate learning owners manage Python, SQL and Excel instruction and evidence.
+**What I did.** I designed a professional-development roadmap that spans technical foundations, business capabilities, career readiness, communication and portfolio projects. The November foundational design evaluated 44 proposed initiatives and assigned priorities and conditional stages based on prerequisites, opportunity value and actual capacity. Separate learning owners manage Python, SQL and Excel instruction and evidence.
 
 I created an October 12 reusable learning-system transfer kit with Python and SQL reference dossiers, a start guide, shared playbook and local assessment requirements. The learning workflow preserves exact checkpoints and uses guided practice, independent work, explanation, transfer and delayed retention to determine progression. Scheduling reflects actual work requirements and availability, including a 22-credit semester and approximately 40 hours of weekly employment.
 
@@ -101,4 +101,4 @@ I also reviewed failure reports from four academic workspaces on November 19. A 
 
 **Result.** The current public project includes three reference models, tests and automated checks on Python 3.10 and 3.12. The models make selected rules reproducible; the documented operating cases show their broader design context. [README and run commands](../README.md)
 
-[Architecture](ARCHITECTURE.md) · [Operating capabilities](OPERATING_CAPABILITIES.md) · [Evidence register](EVIDENCE_AND_METHODOLOGY.md)
+[Actual operating artifacts](OPERATING_ARTIFACTS.md) · [Architecture](ARCHITECTURE.md) · [Operating capabilities](OPERATING_CAPABILITIES.md) · [Evidence register](EVIDENCE_AND_METHODOLOGY.md)
