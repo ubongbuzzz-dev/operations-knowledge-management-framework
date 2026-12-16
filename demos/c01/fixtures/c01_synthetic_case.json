@@ -1,5 +1,5 @@
 {
-  "description": "Synthetic illustration of a data-source change with valid local changes. Not copied from private records.",
+  "description": "Synthetic example of a data-source change that preserves valid local decisions.",
   "baseline": {
     "data_source": "legacy_source",
     "review_required": true,
