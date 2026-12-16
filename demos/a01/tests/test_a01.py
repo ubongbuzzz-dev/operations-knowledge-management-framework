@@ -1,5 +1,8 @@
 """Behavioral checks for A01, including cases missing from the original suite."""
+import json
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -20,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class A01Tests(unittest.TestCase):
     def setUp(self):
-        self.old, self.new, self.blocks = load_fixture(
+        self.old, self.new, self.blocks, self.needed_minutes = load_fixture(
             ROOT / "fixtures" / "a01_fictional_scenario.json"
         )
 
@@ -193,6 +196,42 @@ class A01Tests(unittest.TestCase):
         prior = [CalendarBlock("2026-11-17T09:00", "2026-11-17T17:00", "Yesterday")]
         result = propose_blocks("2026-11-18", prior, needed_minutes=120)
         self.assertEqual(result["status"], "PROPOSED")
+
+    def test_cli_uses_fixture_duration_not_default(self):
+        fixture = json.loads((ROOT / "fixtures" / "a01_fictional_scenario.json").read_text())
+        fixture["needed_minutes"] = 15
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "case.json"
+            path.write_text(json.dumps(fixture), encoding="utf-8")
+            result = json.loads(subprocess.check_output(
+                [sys.executable, str(ROOT / "src" / "a01_simulation.py"), str(path)],
+                text=True,
+            ))
+        self.assertEqual(result["status"], "AWAITING_AUTHORIZATION")
+        self.assertEqual(len(result["proposed_blocks"]), 1)
+        self.assertEqual(result["proposed_blocks"][0]["end"], "2026-11-18T11:15")
+
+    def test_subminute_blocks_rejected_without_rounding(self):
+        for start, end in [
+            ("2026-11-18T09:00", "2026-11-18T09:30:30"),
+            ("2026-11-18T09:30:00.1", "2026-11-18T10:00"),
+        ]:
+            with self.subTest(start=start, end=end):
+                result = propose_blocks("2026-11-18", [CalendarBlock(start, end, "Busy")])
+                self.assertEqual(result["status"], "INVALID_INPUT")
+                self.assertEqual(result["proposals"], [])
+
+    def test_malformed_verification_is_not_truthy(self):
+        for value in ("false", 1, None):
+            with self.subTest(value=value):
+                source = Source("owner", "2026-11-18", 2, value)
+                self.assertEqual(resolve_deadline([source])["status"], "INVALID_INPUT")
+
+    def test_truthy_strings_cannot_authorize_or_commit(self):
+        result = run_case(self.old, self.new, self.blocks, authorized="false", commit=True)
+        self.assertEqual(result["status"], "AWAITING_AUTHORIZATION")
+        result = run_case(self.old, self.new, self.blocks, authorized=True, commit="false")
+        self.assertEqual(result["status"], "AUTHORIZED_PROPOSAL_ONLY")
 
 
 if __name__ == "__main__":
