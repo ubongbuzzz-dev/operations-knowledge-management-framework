@@ -1,61 +1,86 @@
 # Operations & Knowledge Management Framework
 
-Independent, AI-assisted business systems design and implementation | September 2026–present
+**Independent business systems design and implementation | September 2026–present**
 
-I designed and operate a system that keeps coursework, career development, leadership and independent projects coordinated as requirements and priorities change. It connects project records, decisions, schedules and execution checks across separate tools.
+I designed and operate an AI-assisted management system that connects academic operations, career development, research, technical learning, leadership and personal logistics. It helps me manage complex, concurrent work by keeping requirements, decisions, project status, schedules and execution consistent across different tools.
 
-**The problem:** When a deadline or requirement changed in one place, another project or calendar could still rely on the old information. Important decisions were sometimes lost, and a scheduled task could be mistaken for completed work.
+The framework addresses a recurring business problem: when information is scattered across systems, a change in one place can leave other teams or processes working from outdated instructions. Work gets duplicated, decisions are lost, deadlines conflict and reported progress can differ from actual results. I built shared controls and specialized workspaces to address those failures while retaining clear responsibility for each area of work.
 
-**My solution:** Establish which source controls each requirement, keep current decisions and their history organized, identify the work affected by a change, and verify that approved changes actually take effect.
+## Scale and results
 
-## Results from real use
-
-| Area | Documented result |
+| Area | Documented operational result |
 |---|---|
-| Information architecture | Standardized 15 project workspace packages with 90 core documents for tracking decisions, managing work and recovering context. |
-| Data integration | Converted 334 unique course-calendar entries across eight courses into a structured, validated register. |
-| Resource coordination | Audited 292 calendar events; the October 21 verification found zero unintended overlaps between executable timed commitments. |
-| Incident recovery | Restored 21,208- and 24,567-line archives; the December 13 replacement workspace passed a seven-check dry run before activation. |
-| Change management | Updated and verified 12 governing records across four workspaces, preserving prior records; reviewed 184 calendar events and found no further edits were needed for that change. |
+| System design | 15 standardized workspace packages across seven operational domains, with 90 core documents; eight separate course demand interfaces connect to scheduling. |
+| Data integration | Processed 334 unique Canvas calendar entries across eight courses, classified date-only and timed records, retained source identifiers and checked snapshot integrity. |
+| Resource management | Coordinated a 22-credit academic workload, approximately 40 hours of weekly employment, leadership and professional development; audited 292 calendar events to zero unintended timed scheduling conflicts in the October 21 verification window. |
+| Continuity and recovery | Restored two archives of 21,208 and 24,567 lines; the second recovery preserved over 3 MB of prior record content and passed seven activation checks. |
+| Controlled releases | Upgraded three shared governing documents with SHA-256 read-back verification, rollback copies and backward-compatible file locations. |
+| Change management | Updated and verified 12 records across four workspaces, preserving all 871,101 prior bytes; reviewed 184 calendar events and established that no additional schedule edits were needed. |
+| Program management | Designed a professional-development program with a 44-item initiative inventory, priorities, dependencies, specialized learning tracks and capacity-based progression. |
+| Cross-tool quality assurance | Coordinated three role-specific document pairs across AI platforms; verified content, rendering, links and version integrity before promoting six approved files. |
 
-The workspace count is from the December 14 inventory and includes projects at different stages. [See how these results were achieved](docs/OPERATIONAL_CASE_STUDIES.md) · [Follow an actual change through the source records](docs/REAL_CHANGE_EVIDENCE.md).
+These are documented operating results and design achievements. The December 14 inventory includes workspaces at different stages. [Read the cases and measurement details](docs/OPERATIONAL_CASE_STUDIES.md) · [Evidence register](docs/EVIDENCE_AND_METHODOLOGY.md).
+
+## What the framework does
+
+| Capability | How it works |
+|---|---|
+| Information and knowledge management | Organizes current requirements, decisions, source evidence and historical records so each task starts from the right information. |
+| Systems integration | Connects specialized workspaces through shared requirements, handoffs and versioned configurations; coordinates work across ChatGPT, Claude and other tools. |
+| Program and project management | Defines objectives, scope, responsibilities, priorities, dependencies, acceptance criteria and implementation stages. |
+| Resource planning | Reconciles work requirements with calendar capacity, fixed commitments, deadlines and changing priorities. |
+| Research and decision support | Compares sources, alternatives and tools using evidence, feasibility, cost and intended outcomes. |
+| Governance and quality assurance | Requires appropriate approval, checks actual results, tracks failures and improves operating rules. |
+| Continuity and recovery | Preserves records, reconstructs interrupted work, verifies replacement workspaces and manages controlled releases. |
+| Learning systems | Coordinates Python, SQL and Excel development using independent performance, feedback, transfer and retention to guide progression. |
+
+[Explore all eight capabilities](docs/OPERATING_CAPABILITIES.md) · [System architecture](docs/ARCHITECTURE.md)
 
 ## How the system works
 
 ```mermaid
 flowchart TD
-    A["Requirement changes"] --> B["Check the source and current version"]
-    B --> C["Update current records and preserve history"]
-    C --> D["Identify affected projects and scheduling needs"]
-    D --> E{"Action approved?"}
-    E -->|No| F["Return a proposal"]
-    E -->|Yes| G["Carry out the approved change"]
-    G --> H["Read back and verify the result"]
-    H --> C
+    U["Objectives and decisions"] --> G["Shared operating rules"]
+    X["Source records and external evidence"] --> O["Specialized workspaces and current records"]
+    G --> O
+    O --> P["Plan work, evaluate options and identify dependencies"]
+    P --> A{"Action approved?"}
+    A -->|No| Q["Return proposal"]
+    A -->|Yes| T["Execute through the appropriate tool"]
+    T --> V["Check the actual result"]
+    V --> O
+    V --> I["Correct failures and improve rules"]
+    I --> G
 ```
 
-Each project has a designated owner responsible for its requirements and progress. Shared rules and handoffs connect those projects with the scheduling system. I use ChatGPT, Claude, structured text records, Canvas exports and Google Calendar to operate the framework.
-
-[Explore the system architecture](docs/ARCHITECTURE.md).
+I am the system's decision owner. Specialized workspaces manage their own requirements and progress, while central coordination resolves shared priorities and scheduling. The tools interact through structured records and defined handoffs, with explicit approval for consequential changes.
 
 ## My role
 
-I identified the problems, defined requirements and success criteria, designed the information structure and workflows, directed AI-assisted implementation, tested results and corrected failures. I manage the system's ongoing operation and decide which changes to approve.
+I identified the operating problems, defined requirements and success criteria, designed the architecture and workflows, selected tools, directed AI-assisted implementation, tested outcomes, diagnosed failures and corrected controls. I manage releases, approve changes and operate the framework as new requirements arise.
 
 ## Explore the project
 
-| Case | What it demonstrates |
+| Start here | What you will find |
 |---|---|
-| [Real operational cases](docs/OPERATIONAL_CASE_STUDIES.md) | How I integrated data, coordinated schedules, recovered interrupted work and managed changes across projects. |
-| [A01: Deadline coordination](docs/A01_WORKFLOW.md) | Check a changed deadline, find available time, require approval and verify a simulated calendar update. |
-| [B01: Context selection and recovery](docs/B01_FAILURE_AND_RECOVERY.md) | Select the right point in conversation history and respect the scope of an authorized action. |
-| [C01: Configuration reconciliation](docs/C01_CONFIGURATION_RECONCILIATION.md) | Apply an approved update while preserving valid local decisions; identify conflicts and verify supplied results. |
-| [Visual walkthrough](docs/VISUAL_WALKTHROUGH.md) | Follow the deadline example without running code. |
-| [Evidence and methodology](docs/EVIDENCE_AND_METHODOLOGY.md) | Understand how operational results were measured and how the examples are tested. |
+| [Operating capabilities](docs/OPERATING_CAPABILITIES.md) | The complete management system, its components and practical uses. |
+| [Architecture](docs/ARCHITECTURE.md) | Responsibilities, information structure, data flows and tool integration. |
+| [Operational case studies](docs/OPERATIONAL_CASE_STUDIES.md) | Real examples of data integration, recovery, release management, cross-platform coordination, program design and quality improvement. |
+| [Real change-management evidence](docs/REAL_CHANGE_EVIDENCE.md) | Selected original records tracing one change from approval to verification. |
+| [Evidence and methodology](docs/EVIDENCE_AND_METHODOLOGY.md) | Dated sources, measurements, verification methods and test scope. |
 
-### Run the executable examples
+### Reproducible Python demonstrations
 
-Python **3.10+**, standard library only. No API keys, private records or live calendar access required.
+The three AI-assisted reference models make selected system controls executable using synthetic data.
+
+| Demonstration | What it shows |
+|---|---|
+| [A01: Deadline coordination](docs/A01_WORKFLOW.md) | Check a changed deadline, find time, require approval and verify a simulated calendar update. |
+| [B01: Context selection and recovery](docs/B01_FAILURE_AND_RECOVERY.md) | Resume the right work and respect the scope of approval. |
+| [C01: Configuration reconciliation](docs/C01_CONFIGURATION_RECONCILIATION.md) | Apply approved changes while preserving valid local decisions and identifying conflicts. |
+| [Visual walkthrough](docs/VISUAL_WALKTHROUGH.md) | Follow A01 without running code. |
+
+Python **3.10+**, standard library only.
 
 ```bash
 python -m unittest discover -s demos/a01/tests -v
@@ -69,8 +94,6 @@ python demos/c01/src/c01_reconcile.py demos/c01/fixtures/c01_synthetic_case.json
 
 [![Python tests](https://github.com/ubongbuzzz-dev/operations-knowledge-management-framework/actions/workflows/tests.yml/badge.svg)](https://github.com/ubongbuzzz-dev/operations-knowledge-management-framework/actions/workflows/tests.yml)
 
-GitHub Actions checks compilation, unit and regression tests, four saved output snapshots and all three example commands on Python 3.10 and 3.12.
+GitHub Actions checks compilation, unit and regression tests, saved output snapshots and all three example commands on Python 3.10 and 3.12.
 
-## Project scope
-
-The operating framework runs across the tools and records described above. The three Python examples are AI-assisted reference models that use synthetic data to make specific design rules reproducible. The case studies report results from real use, with selected source excerpts and measurement details in the [evidence register](docs/EVIDENCE_AND_METHODOLOGY.md). Original private records are kept outside the public repository.
+The operating system itself uses AI platforms, structured documents, native execution tools and human-controlled handoffs. The case studies and selected source excerpts describe real operations; the executable models demonstrate specific rules separately. Original private records remain outside the repository.
