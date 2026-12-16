@@ -1,0 +1,29 @@
+{
+  "description": "Synthetic illustration of a data-source change with valid local changes. Not copied from private records.",
+  "baseline": {
+    "data_source": "legacy_source",
+    "review_required": true,
+    "local_checkpoint": "checkpoint_1",
+    "weekly_hours": 4
+  },
+  "destination": {
+    "data_source": "legacy_source",
+    "review_required": true,
+    "local_checkpoint": "checkpoint_2",
+    "weekly_hours": 3,
+    "local_exception": "preserve"
+  },
+  "approved": {
+    "data_source": "public_dataset",
+    "review_required": true,
+    "local_checkpoint": "checkpoint_1",
+    "weekly_hours": 4
+  },
+  "observed": {
+    "data_source": "public_dataset",
+    "review_required": true,
+    "local_checkpoint": "checkpoint_2",
+    "weekly_hours": 3,
+    "local_exception": "preserve"
+  }
+}
