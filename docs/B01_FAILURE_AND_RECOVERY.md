@@ -19,6 +19,7 @@ The rule requires the assistant to identify the point the user actually means, r
 | Names a particular point in conversation history | Select that point; review it unless a specific action is authorized. |
 | Says **before** a protocol discussion | Select the earlier work checkpoint |
 | Refers to both before and after the protocol discussion | Ask for clarification; no action |
+| Contains a negative instruction such as “Do not go back before the protocol discussion” | Ask for clarification rather than select the prohibited topic. |
 | Says **after** a protocol discussion | Use a known point after the discussion or ask for clarification. |
 | Names a scheduler handoff | Select the scheduling handoff for review. |
 | Says “continue” without naming a topic | Use the clearly selected current topic or ask which one. |
