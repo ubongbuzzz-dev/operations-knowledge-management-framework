@@ -1,0 +1,28 @@
+{
+  "proposal": {
+    "status": "CONFLICT_REVIEW_REQUIRED",
+    "changes": [],
+    "conflicts": [
+      {
+        "field": "data_source",
+        "baseline": {
+          "present": true,
+          "value": "legacy_source"
+        },
+        "destination": {
+          "present": true,
+          "value": "alternative_source"
+        },
+        "approved": {
+          "present": true,
+          "value": "public_dataset"
+        }
+      }
+    ],
+    "candidate": null
+  },
+  "verification": {
+    "status": "NOT_VERIFIABLE",
+    "mismatched_fields": []
+  }
+}
