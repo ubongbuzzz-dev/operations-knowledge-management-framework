@@ -1,0 +1,29 @@
+{
+  "description": "Synthetic conflict: the current workspace and approved revision changed the same data source differently.",
+  "baseline": {
+    "data_source": "legacy_source",
+    "review_required": true,
+    "local_checkpoint": "checkpoint_1",
+    "weekly_hours": 4
+  },
+  "destination": {
+    "data_source": "alternative_source",
+    "review_required": true,
+    "local_checkpoint": "checkpoint_2",
+    "weekly_hours": 3,
+    "local_exception": "preserve"
+  },
+  "approved": {
+    "data_source": "public_dataset",
+    "review_required": true,
+    "local_checkpoint": "checkpoint_1",
+    "weekly_hours": 4
+  },
+  "observed": {
+    "data_source": "legacy_source",
+    "review_required": true,
+    "local_checkpoint": "checkpoint_2",
+    "weekly_hours": 3,
+    "local_exception": "preserve"
+  }
+}
