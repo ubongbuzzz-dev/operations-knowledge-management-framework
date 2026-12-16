@@ -29,8 +29,8 @@
   "task_status": "NOT_COMPLETED",
   "existing_preserved": true,
   "events": [
-    "Verified owner revision 2 selected; old deadline retained as history",
-    "No calendar change without authorization"
+    "Selected verified owner revision 2: 2026-11-18. The original deadline is retained in the report.",
+    "Approval is required before saving the proposed calendar blocks."
   ],
   "status": "AWAITING_AUTHORIZATION"
 }
