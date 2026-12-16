@@ -64,6 +64,13 @@ class B01Tests(unittest.TestCase):
         self.assertEqual(len(results), len(self.cases))
         self.assertEqual(results[0]["request"], self.cases[0]["request"])
         self.assertNotIn("expected_status", results[0])
+        self.assertEqual(results[0]["result"]["topic_label"], "Continuity protocol review")
+        self.assertIn("selected for review", results[0]["result"]["notes"])
+        approved = next(item for item in results if item["case"] == "explicitly scoped authorization")
+        self.assertIn("approval matches", approved["result"]["notes"])
+        new = next(item for item in results if item["case"] == "new resume task not conversation")
+        self.assertIsNone(new["result"]["topic_label"])
+        self.assertIn("new work", new["result"]["notes"])
 
     def test_competing_before_after_anchors_require_clarification(self):
         result = select_resume_topic(
