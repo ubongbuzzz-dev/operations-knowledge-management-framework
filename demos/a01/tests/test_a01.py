@@ -233,6 +233,24 @@ class A01Tests(unittest.TestCase):
         result = run_case(self.old, self.new, self.blocks, authorized=True, commit="false")
         self.assertEqual(result["status"], "AUTHORIZED_PROPOSAL_ONLY")
 
+    def test_date_only_block_endpoints_are_not_timed_commitments(self):
+        for start, end in [
+            ("2026-11-18", "2026-11-19"),
+            ("2026-11-18", "2026-11-18T12:00"),
+            ("2026-11-18T09:00", "2026-11-19"),
+        ]:
+            with self.subTest(start=start, end=end):
+                result = propose_blocks("2026-11-18", [CalendarBlock(start, end, "Marker")])
+                self.assertEqual(result["status"], "INVALID_INPUT")
+                self.assertEqual(result["proposals"], [])
+
+    def test_explicit_midnight_and_zero_seconds_remain_valid(self):
+        result = propose_blocks("2026-11-18", [
+            CalendarBlock("2026-11-18T00:00:00", "2026-11-18T09:30:00.0", "Busy")
+        ], needed_minutes=15)
+        self.assertEqual(result["status"], "PROPOSED")
+        self.assertEqual(result["proposals"][0]["start"], "2026-11-18T09:30")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
