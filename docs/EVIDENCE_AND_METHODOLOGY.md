@@ -21,7 +21,7 @@ The project combines dated records from actual operations with executable refere
 | December 13 archive recovery and activation | 24,567 lines, 1,152,567 bytes; nine updated records matched; 3,095,732 prior bytes retained; six archived sources matched; seven-check dry run passed | Specific recovery, source and activation verification. |
 | December 13 cross-owner change and dependency review | 12 updated records across four owners; 871,101 prior bytes retained; 184 calendar events reviewed, 26 relevant entries, zero affected stale requirements | Approved change and reviewed calendar window; no calendar edit required. |
 
-[Read the cases](OPERATIONAL_CASE_STUDIES.md) for problem, method, outcome and significance.
+[Read the cases](OPERATIONAL_CASE_STUDIES.md) for problem, method, outcome and significance. [Inspect representative operating records](OPERATING_RECORDS.md) to see how the controls are documented and used.
 
 ## Selected original records
 
