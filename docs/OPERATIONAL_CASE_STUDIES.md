@@ -1,62 +1,60 @@
-# Operational case studies | Design, execution and verification
+# Operational case studies | Problems, decisions and results
 
-These cases describe real work performed in my AI-assisted operational environment. They are privacy-safe summaries of dated internal records, not fictional client engagements. The public Python examples separately demonstrate selected controls using synthetic inputs.
+These three cases show how I applied the framework to real coordination problems. They draw on dated internal operating records, with private details removed. The linked Python examples use synthetic inputs to demonstrate the relevant design rules.
 
 ## Case 1 — Data integration and resource coordination
 
-**Problem.** Requirements and deadlines were distributed across academic sources, owner records and a scheduling environment. Date-only records and literal timestamps could be confused, duplicate records could distort the workload, and competing commitments could create execution conflicts.
+**Problem.** Course requirements, deadlines and scheduled work were stored across separate sources. Duplicate calendar entries could distort the workload, date-only deadlines could be mistaken for timed commitments, and competing responsibilities could create scheduling conflicts.
 
-**Design and implementation.** I established a structured ingestion and validation method that retained stable source identifiers, separated date-only constraints from timed events, normalized actual timestamps to the operating timezone, and reconciled the source snapshot against current owner evidence. For scheduling, I required the receiving owner to distinguish executable work from informational markers, protected commitments, intentional alternatives and task status.
+**What I did.** I designed a process to turn a Canvas calendar export into a structured deadline register. I retained unique source identifiers and links, separated date-only records from timed entries, converted timed entries from UTC to Central Time and checked the export against current course requirements. I used SHA-256 fingerprints to compare source snapshots. For calendar review, I distinguished real scheduling conflicts from informational markers, intentional alternatives and activities that could occur during an existing commitment.
 
-**Recorded results.**
+**Results.**
 
 | Checkpoint | Evidence |
 |---|---|
-| October 13, 2026 — source normalization | 334 unique calendar entries across eight courses: 296 assignment-type and 38 course-calendar-type |
-| Timestamp classification | 308 date-only entries and 26 literal timestamps; source identifiers and links retained |
-| October 21, 2026 — calendar QA | 292 active events across five bounded query windows through November 22: 288 timed events and four date markers |
-| Reconciled calendar state | Zero unintended executable timed overlaps at the recorded verification checkpoint |
+| October 13, 2026 — source normalization | 334 unique calendar entries across eight courses: 296 assignment-type and 38 course-calendar-type. |
+| Timestamp classification | 308 date-only entries and 26 literal timestamps; source identifiers and links retained. |
+| October 21, 2026 — calendar audit | 292 active events across five query windows through November 22: 288 timed events and four date markers. |
+| Reconciled calendar state | Zero unintended overlaps between executable timed commitments at the verification checkpoint. |
 
-**Business relevance.** The work demonstrates data lineage, normalization, source reconciliation, resource allocation and operational quality control. The two event counts come from different sources and dates. The overlap finding does not measure completed tasks or future calendar quality.
+**Why it matters.** Reliable resource planning starts with reliable data. The register preserves the connection to original sources (data lineage), and the calendar audit shows how those requirements were checked against available time. The source export and calendar audit are separate datasets from different dates.
 
-**Related executable example:** [A01 — deadline coordination](A01_WORKFLOW.md).
+[See A01 — deadline coordination](A01_WORKFLOW.md)
 
-## Case 2 — Controlled recovery and release management
+## Case 2 — Incident recovery and controlled releases
 
-**Problem.** Long-running work accumulated decisions, dependencies and unresolved actions. A conversation-limit event could interrupt execution or cause a successor to choose stale requirements or resume the wrong work.
+**Problem.** Long-running projects accumulated decisions, dependencies and unfinished work. When a conversation reached its limit, a replacement could lose important decisions, use outdated requirements or restart the wrong task.
 
-**Design and implementation.** I defined a layered source architecture, exact continuation boundaries, explicit recovery and activation procedures, rollback preservation, and read-back verification. I separated recovering records from authorizing actions and required recovery of only the outstanding work that could actually be established.
+**What I did.** I designed the layered information structure and a recovery process that records exactly where work stopped, preserves original records and checks a replacement before putting it into use. I established version controls, rollback copies and read-back checks for updates to governing documents. I also separated recovering a conversation from authorizing its next action.
 
-**Recorded results.**
+**Results.**
 
-- November 4: recovered a 21,208-line archive; historical records document byte-integrity checks. A controlled release installed three governing documents with matching read-back.
-- A successor still selected the wrong task despite preserved context. I identified the distinction between context availability and correct context application and directed a targeted rule correction.
-- December 13: recovered a 24,567-line archive, reconciled governing records and preserved the exact continuation boundary. The successor passed an accepted seven-check dry run with no outstanding mandatory repairs before controlled activation.
+- November 4: recovered a 21,208-line archive with recorded byte-integrity checks. A controlled release installed three governing documents and verified that the saved versions matched the approved files.
+- A replacement conversation still selected the wrong task. I traced the failure to how it interpreted the request rather than missing information and directed a targeted correction.
+- December 13: recovered a 24,567-line archive, reconciled governing records and preserved the exact stopping point. The replacement passed a seven-check dry run with no outstanding mandatory repairs before activation.
 
-**Business relevance.** This is a practical example of operational continuity, configuration integrity, incident diagnosis and controlled rollout. The recorded checkpoints establish what was checked during these events, not that future AI-assisted handoffs cannot fail.
+**Why it matters.** The cases demonstrate incident diagnosis, recovery planning, change control and verification before a new version is put into use. The second recovery provides an additional documented checkpoint for the improved process.
 
-**Related executable example:** [B01 — context selection and recovery](B01_FAILURE_AND_RECOVERY.md).
+[See B01 — context selection and recovery](B01_FAILURE_AND_RECOVERY.md)
 
-## Case 3 — Cross-workspace change and dependency management
+## Case 3 — Managing changes across independent projects
 
-**Problem.** A centrally approved change can affect multiple independently maintained workstreams. Replacing a destination from an older baseline risks dropping valid local decisions. Updating every downstream system without checking impact creates unnecessary work and new opportunities for errors.
+**Problem.** A central decision can affect several independently maintained workspaces. Replacing current records with a revised older version could erase valid local decisions. Changing connected systems without checking their actual requirements could create unnecessary work.
 
-**Design and implementation.** After a prior configuration revision dropped an approved exception, I established a three-way reconciliation method: last accepted baseline, actual installed destination, and approved pending changes. A subsequent December 13 change to a planned analytical project's data-source requirement affected four owner workspaces. I identified affected records, directed targeted changes without resetting unrelated learning or scheduling decisions, and required read-back and downstream impact checks.
+**What I did.** After an earlier configuration update dropped an approved exception, I designed a three-way reconciliation process: compare the last accepted version, the actual version in use and the approved changes. On December 13, a change to an analytics project's data-source requirement affected four workspaces. I identified which records needed updating, directed targeted changes, preserved local learning and scheduling decisions, and required verification of the saved records and an assessment of downstream calendar impact.
 
-**Recorded results.**
+**Results.**
 
-- 12 governing records across four owner workspaces updated and independently read back against staged content.
-- Prior record content retained; unaffected local checkpoints and operating constraints preserved.
-- A separate bounded calendar review examined 184 events, including 26 relevant learning and project entries. None contained the superseded requirement, so no calendar edits were necessary.
+- Updated 12 governing records across four owner workspaces and checked each saved record against the prepared update.
+- Preserved all 871,101 bytes of prior record content, including unaffected local checkpoints and operating constraints.
+- Reviewed 184 calendar events, including 26 relevant learning and project entries. None contained the replaced requirement, so the existing schedule needed no changes.
 
-**Business relevance.** This illustrates requirements management, stakeholder/owner coordination, change-impact analysis, configuration preservation and verification at the implementation boundary. The review covers that specific change and calendar window, not every possible downstream system. The absence of a required edit is a valid impact-assessment result, not evidence of a new deployment.
+**Why it matters.** The case shows how to coordinate a requirement change, protect valid local configuration, verify implementation and avoid disrupting connected systems unnecessarily.
 
-**Related evidence and executable example:** [Real evidence chain](REAL_CHANGE_EVIDENCE.md) · [C01 configuration reconciliation](C01_CONFIGURATION_RECONCILIATION.md).
+[Follow the real evidence](REAL_CHANGE_EVIDENCE.md) · [See C01 — configuration reconciliation](C01_CONFIGURATION_RECONCILIATION.md)
 
-## Common design principles
+## Scale of the framework
 
-Across these cases, I identified problems, defined requirements and acceptance criteria, designed controls, directed AI-assisted implementation and reviewed the outcomes. The operating environment uses native tools and structured documents; the public models demonstrate bounded mechanisms rather than the complete real system.
+The December 14 inventory recorded 15 standardized workspace packages with 90 core documents, including packages at different stages. Across these cases, I defined requirements, designed the controls, directed AI-assisted implementation and reviewed the results.
 
-The December 14 inventory records 15 standardized workspace packages and 90 core continuity documents, including packages at different lifecycle stages. These counts describe the architecture's documented footprint, not customer adoption or organizational headcount.
-
-[Evidence and measurement boundaries](EVIDENCE_AND_METHODOLOGY.md) · [Architecture](ARCHITECTURE.md) · [Project README](../README.md)
+[Evidence and measurement details](EVIDENCE_AND_METHODOLOGY.md) · [Architecture](ARCHITECTURE.md) · [Project README](../README.md)
