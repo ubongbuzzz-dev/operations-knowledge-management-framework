@@ -55,7 +55,10 @@ def _parse_block(block: CalendarBlock) -> tuple[datetime, datetime] | None:
     try:
         start = datetime.fromisoformat(block.start)
         end = datetime.fromisoformat(block.end)
-        if start.tzinfo is not None or end.tzinfo is not None or start >= end:
+        if (
+            start.tzinfo is not None or end.tzinfo is not None or start >= end
+            or start.second or end.second or start.microsecond or end.microsecond
+        ):
             return None
         return start, end
     except (AttributeError, TypeError, ValueError):
@@ -66,6 +69,9 @@ def resolve_deadline(sources: list[Source]) -> dict:
     """Require one unambiguous latest verified owner deadline."""
     if not sources or any(
         not _valid_day(s.deadline) or type(s.revision) is not int or s.revision < 0
+        or type(s.verified) is not bool
+        or not isinstance(s.source_id, str) or not s.source_id.strip()
+        or not isinstance(s.authority, str) or not s.authority.strip()
         for s in sources
     ):
         return {"status": "INVALID_INPUT", "selected": None}
@@ -104,7 +110,8 @@ def propose_blocks(
     """Fill free intervals on one day without moving existing commitments.
 
     This models a 9 a.m.–6 p.m. deadline-day window, not advance scheduling
-    across multiple days or a verified due time.
+    across multiple days or a verified due time. Inputs must use naive,
+    minute-aligned timestamps; sub-minute values are rejected, not rounded.
     """
     if (
         not _valid_day(day)
@@ -215,10 +222,10 @@ def run_case(
         return finish(proposed["status"])
 
     report["proposed_blocks"] = proposed["proposals"]
-    if not authorized:
+    if authorized is not True:
         report["events"].append("No calendar change without authorization")
         return finish("AWAITING_AUTHORIZATION")
-    if not commit:
+    if commit is not True:
         return finish("AUTHORIZED_PROPOSAL_ONLY")
 
     staged = [CalendarBlock(**block) for block in proposed["proposals"]]
@@ -261,6 +268,7 @@ def load_fixture(path: str):
         Source(**data["old_source"]),
         Source(**data["new_source"]),
         [CalendarBlock(**block) for block in data["existing_blocks"]],
+        data["needed_minutes"],
     )
 
 
@@ -272,7 +280,7 @@ if __name__ == "__main__":
     parser.add_argument("--write-fail", action="store_true")
     parser.add_argument("--readback-fail", action="store_true")
     args = parser.parse_args()
-    old_source, new_source, calendar_blocks = load_fixture(args.fixture)
+    old_source, new_source, calendar_blocks, needed_minutes = load_fixture(args.fixture)
     print(
         json.dumps(
             run_case(
@@ -283,6 +291,7 @@ if __name__ == "__main__":
                 commit=args.commit,
                 simulate_write_failure=args.write_fail,
                 simulate_readback_corruption=args.readback_fail,
+                needed_minutes=needed_minutes,
             ),
             indent=2,
         )
