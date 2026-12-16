@@ -1,6 +1,6 @@
 # C01 | Preserve local decisions during a configuration change
 
-**Synthetic executable case.** A centrally approved data-source change must be reconciled with the configuration actually in use. The destination has valid local checkpoint, resource and exception changes. Replacing it wholesale with the approved baseline revision would silently undo them.
+**Synthetic example.** A project has approved a change to its data source. Since the last accepted version, a related workspace has updated its learning checkpoint, reduced its weekly hours and added an exception. Replacing the entire current configuration with the newly approved version would erase those local decisions.
 
 | Field | Accepted baseline | Actual destination | Approved baseline revision | Proposed result |
 |---|---|---|---|---|
@@ -10,13 +10,15 @@
 | Weekly hours | 4 | 3 | 4 | 3 |
 | Local exception | Absent | Preserve | Absent | Preserve |
 
-Only the approved delta is applied to the proposed candidate. When destination and approved revision change the same field differently, the model returns a conflict and no candidate. Identical concurrent changes need no reapplication. Missing fields, nulls and Boolean/integer values remain distinct. The model checks a separately specified observed record against the proposal, reporting any missing, extra or different field.
+The model compares all three versions and proposes only the approved change: use the public dataset. It keeps the later checkpoint, reduced hours and local exception. If the current and approved versions change the same field in different ways, the model flags a conflict for review and withholds the proposed configuration. If they already agree, no further change is needed.
+
+The comparison distinguishes an absent field from a null value, and Boolean values from integers. A separate check compares the proposed result with supplied read-back data and identifies missing, extra or changed fields.
 
 ```bash
 python -m unittest discover -s demos/c01/tests -v
 python demos/c01/src/c01_reconcile.py demos/c01/fixtures/c01_synthetic_case.json
 ```
 
-This demonstrates three-way reconciliation and comparison of supplied read-back data. It does not establish approval, write to a real configuration, perform file persistence or resolve business conflicts automatically. Inputs are synthetic flat JSON objects with scalar values; actual records are structured documents and require owner-aware interpretation. The approved snapshot is a full baseline revision, not a partial patch.
+This is a three-way reconciliation model for flat JSON records with scalar values (individual strings, integers, Booleans or nulls). It receives a complete approved revision of the baseline rather than a partial update. It produces a proposed configuration and checks supplied results; approval, saving and resolving business conflicts remain separate decisions in the operating framework.
 
 [Actual change-management evidence](REAL_CHANGE_EVIDENCE.md) · [Architecture](ARCHITECTURE.md) · [README](../README.md)
