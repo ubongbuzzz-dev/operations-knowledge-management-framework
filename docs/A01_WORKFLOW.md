@@ -1,19 +1,19 @@
 # A01 | Coordinating a deadline change
 
-**Fictional, executable case.** A project's verified owner moves a deadline from **November 20 to November 18, 2026**. The model considers work periods on **November 18 between 9 a.m. and 6 p.m.**; it does not search earlier days or know the actual deadline hour. Three existing commitments are protected.
+**Synthetic example.** A project owner confirms that a deadline has moved from **November 20 to November 18, 2026**. Two hours of work need to fit around three existing commitments. The model searches **9 a.m.–6 p.m. on November 18**; it uses a single-day planning window rather than a specific due hour.
 
 ## Decision sequence
 
 | Step | What is checked or produced |
 |---|---|
-| 1. Establish the requirement | Consider verified project-owner revisions, reject newer unverified updates, and flag different deadlines with the same current revision |
-| 2. Check available time | Find exact free intervals around commitments, including partial hours, without moving existing blocks |
-| 3. Propose | In the included fixture, propose 11 a.m.–noon and noon–1 p.m. |
-| 4. Await authorization | Proposals are not committed until both authorization and explicit commit are present |
-| 5. Write and read back | Write to an independent **in-memory calendar** and compare the full resulting block list against the expected state |
-| 6. Report actual state | Report a failure on simulated write/read-back mismatch; retain the separate project task status **NOT_COMPLETED** |
+| 1. Establish the requirement | Find the latest verified owner update. Stop if a newer update is unverified or if two records at the same latest revision disagree. |
+| 2. Check available time | Find available minutes around existing commitments, without moving them. |
+| 3. Propose | Propose 11 a.m.–noon and noon–1 p.m. using the sample input (fixture). |
+| 4. Await authorization | Require both approval and an explicit instruction to save the proposed change. |
+| 5. Write and read back | Save to a separate calendar held in memory, then read it back and compare all blocks with the expected result. |
+| 6. Report actual state | Report a failed write or a mismatch accurately; keep the project task status **NOT_COMPLETED**. |
 
-The model also checks for a protected block inserted **after planning but before commit**, illustrating why a conflict check is needed at the write boundary.
+The model checks for a new commitment added after planning but before saving. This catches conflicts that arise after a schedule is proposed.
 
 ## Outcomes implemented by the model
 
@@ -31,7 +31,7 @@ The model also checks for a protected block inserted **after planning but before
 | `WRITE_VERIFICATION_FAILED` | Injected read-back corruption detected and rolled back |
 | `SYNTHETIC_COMMIT_VERIFIED` | Exact **in-memory** read-back matched; task still not completed |
 
-The Python model exercises these states locally. `existing_preserved` is calculated from the resulting calendar snapshot, and `SYNTHETIC_COMMIT_VERIFIED` requires matching in-memory read-back. External calendar changes use a separate, authorized integration.
+The model calculates `existing_preserved` by comparing the original blocks with the resulting calendar. It reports `SYNTHETIC_COMMIT_VERIFIED` only when the in-memory calendar matches the expected result. If a simulated write produces a mismatch, the model restores the previous state. Actual calendar changes are handled separately through the operating framework.
 
 ## Reproduce
 
@@ -44,6 +44,6 @@ python demos/a01/src/a01_simulation.py demos/a01/fixtures/a01_fictional_scenario
 python demos/a01/src/a01_simulation.py demos/a01/fixtures/a01_fictional_scenario.json --authorized --commit --readback-fail
 ```
 
-The fixture's `needed_minutes` controls the requested duration. Inputs are naive local timestamps aligned to whole minutes; sub-minute values are rejected instead of rounded. Source verification must be a real Boolean.
+The fixture's `needed_minutes` controls the requested duration. Inputs use local timestamps without timezone offsets, aligned to whole minutes. Values containing seconds or fractions of seconds are rejected instead of rounded. Source verification must be a Boolean (`true` or `false`).
 
-[Visual walkthrough](VISUAL_WALKTHROUGH.md) · The model focuses on **decision and status integrity** in a defined, single-day scheduling window. [Architecture](ARCHITECTURE.md) · [Evidence boundaries](EVIDENCE_AND_METHODOLOGY.md).
+[Visual walkthrough](VISUAL_WALKTHROUGH.md) · [Architecture](ARCHITECTURE.md) · [Evidence and methodology](EVIDENCE_AND_METHODOLOGY.md)
