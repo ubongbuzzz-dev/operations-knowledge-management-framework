@@ -1,5 +1,5 @@
 {
-  "scenario": "FICTIONAL example, not drawn from any user's real calendar or coursework",
+  "scenario": "Synthetic deadline-change and scheduling example",
   "old_source": {"source_id": "alpha-owner-r1", "deadline": "2026-11-20", "revision": 1, "verified": true, "authority": "project_owner"},
   "new_source": {"source_id": "alpha-owner-r2", "deadline": "2026-11-18", "revision": 2, "verified": true, "authority": "project_owner"},
   "existing_blocks": [
