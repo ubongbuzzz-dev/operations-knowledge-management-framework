@@ -14,20 +14,35 @@ The framework is an AI-assisted operating environment for coordinating projects,
 
 ```mermaid
 flowchart TD
-    A["Domain owners and original evidence"] --> B["Authority and revision checks"]
-    B --> C["Current state and decision history"]
-    C --> D["Coordination: dependencies, priorities, capacity"]
-    D --> E{"Consequential action authorized?"}
-    E -->|No| F["Return proposal"]
-    E -->|Yes| G["Execute permitted change"]
-    G --> H{"Read-back matches expected state?"}
-    H -->|No| I["Report failure or repair within scope"]
-    H -->|Yes| J["Record verified result"]
-    J --> C
-    I --> C
+    U["Human decision owner"] --> G["Shared governance: authority, change control, QA"]
+    G --> A["Academic and career owners"]
+    G --> T["Technical-learning owners"]
+    G --> L["Leadership and project owners"]
+    A --> R["Owner records: current state, rules, history"]
+    T --> R
+    L --> R
+    R --> D["Demand interfaces and authorized handoffs"]
+    D --> S["Scheduling owner: capacity and placement"]
+    S --> C["Google Calendar / native execution tools"]
+    C --> V["Read-back and operational evidence"]
+    V --> R
+    X["Canvas exports and original source records"] --> R
 ```
 
 The scheduling owner controls placement and resource constraints, not the substantive requirements or completion status of another domain. The user retains authority over consequential commitments and external actions.
+
+## Actual operating environments
+
+| Environment | Role |
+|---|---|
+| ChatGPT | AI-assisted domain workspaces, source review, coordination and verification |
+| Claude | Delegated research/configuration and artifact work under versioned requirements |
+| Structured Markdown and text records | Requirements, current state, rules, decisions, source indexes and handoffs |
+| Canvas exports | Dated course requirements and source calendar records |
+| Google Calendar | Scheduling destination; timing and read-back remain separate from task completion |
+| Python and GitHub | Small reproducible reference models, fixtures, version control and continuous integration |
+
+These are human-coordinated environments, not a claim of custom APIs or autonomous production integration.
 
 ## Information architecture
 
@@ -51,6 +66,8 @@ A later revision can conflict with valid changes already made locally. For inter
 
 Only affected scope is revised; valid unrelated decisions remain intact. The resulting destination is read back and checked, and downstream records are changed only where impact is established.
 
+[Real evidence chain](REAL_CHANGE_EVIDENCE.md) · [C01 reconciliation example](C01_CONFIGURATION_RECONCILIATION.md)
+
 ## Continuity and recovery
 
 A handoff identifies the exact substantive stopping point, outstanding request, next authorized action, applicable constraints and evidence boundary. Recovery separates historical reconstruction from current work and distinguishes completed, incomplete and unknown actions to prevent blind repetition.
@@ -61,7 +78,7 @@ The [B01 incident](B01_FAILURE_AND_RECOVERY.md) demonstrates why preserved conte
 
 Proposed, authorized, scheduled, completed and verified are separate states. A calendar write does not establish task completion. A polished output does not establish that its underlying requirements have been met.
 
-The fictional [A01 model](A01_WORKFLOW.md) resolves a changed deadline, proposes time around protected commitments, waits for authorization, checks for new conflicts and validates an in-memory write. The fictional [B01 model](B01_FAILURE_AND_RECOVERY.md) demonstrates bounded request classification and action scope. Both use synthetic inputs; neither connects to live operational systems.
+The fictional [A01 model](A01_WORKFLOW.md) resolves a changed deadline, proposes time around protected commitments, waits for authorization, checks for new conflicts and validates an in-memory write. The fictional [B01 model](B01_FAILURE_AND_RECOVERY.md) demonstrates bounded request classification and action scope. The [C01 model](C01_CONFIGURATION_RECONCILIATION.md) isolates three-way configuration reconciliation and comparison against supplied observed data. All three models use synthetic inputs; none connects to live operational systems.
 
 ## Design ownership
 
