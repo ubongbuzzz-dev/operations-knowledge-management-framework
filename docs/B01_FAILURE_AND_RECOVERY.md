@@ -27,6 +27,34 @@ The rule requires the assistant to identify the point the user actually means, r
 
 The [Python model](../demos/b01/src/b01_reference_model.py) applies these rules in a defined order so a specific request takes priority over a general continuation request. The [test cases](../demos/b01/fixtures/b01_synthetic_cases.json) include wording from the incident, before/after variations, ambiguous requests and new tasks that could be misread as requests to continue.
 
+## Visual walkthrough
+
+```mermaid
+flowchart TD
+    R["Current request"] --> N{"Blank or negative instruction?"}
+    N -->|Yes| C["Ask for clarification; no action"]
+    N -->|No| W{"Explicit new work?"}
+    W -->|Yes| T["Route as new work; check requirements and approval"]
+    W -->|No| H{"Do the historical references and supplied context identify the work?"}
+    H -->|No| C
+    H -->|Yes| S["Select the intended topic"]
+    S --> A{"Do supplied approval and requested action match the selected topic?"}
+    A -->|No| V["Review the selected topic only"]
+    A -->|Yes| P["Report permission for that specific action"]
+```
+
+This diagram groups the model's decision rules to show the difference between selecting work and authorizing an action. The model reports a decision; it does not perform the action.
+
+| Example request | Context or approval | Result |
+|---|---|---|
+| “Go back to what we were doing before the protocol discussion” | No matching approval | Earlier professional-development work; review only |
+| Same request | Matching topic and action approval supplied | Earlier professional-development work; permission limited to the approved action |
+| “Return to APG after UCP” | No known checkpoint after the discussion | Ask for clarification; no action |
+| “Update my resume” | New request | Identify new work; check requirements and approval |
+| “Do not go back before the protocol discussion.” | Negative instruction, even with matching approval supplied | Ask for clarification; no action |
+
+The first four scenarios appear in the [saved results](../demos/b01/results/synthetic_run.json). The negative instruction is covered by the [regression tests](../demos/b01/tests/test_b01.py).
+
 ## Interpreting the output
 
 The output retains stable topic identifiers for automated checks and includes a readable `topic_label` for each recognized topic. For example, `APG_POST_DESIGN_EXECUTION` appears alongside **Earlier professional-development work**. The notes explain whether the result requires review, matches supplied approval, identifies a new request or needs clarification. [See saved example results](../demos/b01/results/synthetic_run.json).
