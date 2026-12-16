@@ -1,100 +1,124 @@
-# Architecture | How the projects and tools work together
+# Architecture | How the management system works
 
-The framework organizes work into independently managed projects, or workstreams. Each has an owner, current records and rules. A shared system for coordinating changes connects them while keeping responsibility for each decision clear.
+I designed a decentralized operating system: shared rules and a central coordination layer connect specialized AI-assisted workspaces, while each workspace maintains responsibility for its own requirements and evidence. A workspace owner is the designated part of the system responsible for an area of work; I retain final decision and approval authority.
 
-## Operating architecture
-
-| Layer | Responsibility | Example |
-|---|---|---|
-| Project owners | Maintain the current requirements, decisions and task status | A course workspace records a changed assignment deadline. |
-| Information governance | Check which source and version to trust; preserve decision history | Compare an instructor's updated requirement with an older calendar entry. |
-| Coordination and decision support | Identify affected projects, dependencies, priorities and alternatives | Decide whether a deadline change requires moving planned work. |
-| Scheduling and execution | Check available time and carry out approved changes | Reserve work time around existing commitments. |
-| Verification and recovery | Read back the result, catch errors and record where to resume | Compare a saved record against the approved change. |
+## System structure
 
 ```mermaid
 flowchart TD
-    U["Human decision owner"] --> G["Shared rules: source authority, change control, verification"]
-    G --> A["Academic and career workspaces"]
-    G --> T["Technical-learning workspaces"]
-    G --> L["Leadership and project workspaces"]
-    A --> R["Project records: current state, rules, history"]
-    T --> R
-    L --> R
-    R --> D["Work requirements and approved handoffs"]
-    D --> S["Scheduling workspace: capacity and timing"]
-    S --> C["Google Calendar and execution tools"]
-    C --> V["Read-back and evidence"]
-    V --> R
-    X["Canvas exports and original sources"] --> R
+    U["Human decision owner"] --> G["Shared rules: authority, research, QA, recovery"]
+    G --> S["Central strategy and program coordination"]
+    G --> O["Specialized operating workspaces"]
+    S <-->|"Priorities and requirements"| O
+    X["Canvas, work records, original sources"] --> O
+    R["External research and evidence"] --> S
+    O --> D["Current records, decision history and source index"]
+    D --> I["Demand records and handoffs"]
+    S --> I
+    I --> C["Scheduling: capacity, dependencies, timing"]
+    I --> A["Delegated research and deliverable work"]
+    C --> T["Google Calendar and native task tools"]
+    A --> P["ChatGPT, Claude and appropriate external tools"]
+    T --> V["Verify results and record status"]
+    P --> V
+    V --> D
+    V --> G
 ```
 
-The scheduling workspace decides when work fits, while each project owner determines what the work requires and whether it is complete. I approve consequential commitments and external changes.
+## Responsibility and scale
+
+The December 14 inventory recorded 15 distinct standardized packages (90 core documents). The seven domain categories below include packages at different stages.
+
+| Domain | Packages | Responsibilities |
+|---|---:|---|
+| Academic operations | 7 | Course requirements, source materials, deadlines, task status and course-specific support. |
+| Technical learning | 3 | Python, SQL and Excel instruction, feedback and independent skill evidence. |
+| Career and program strategy | 1 | Research, professional-development roadmap, career decisions and cross-domain priorities. |
+| Scheduling and execution | 1 | Calendar capacity, timing, duration, conflicts and placement. |
+| Organizational leadership | 1 | Organization-specific projects and coordination. |
+| Business research | 1 | Research scope, sources, analysis and deliverables. |
+| Personal and travel logistics | 1 | Cost, travel constraints, dependencies and plans. |
+
+Eight separate course-owned demand records feed the scheduling layer; that count is distinct from the workspace inventory. A course-support workspace does not replace the authoritative course owner.
+
+## Information architecture
+
+The framework organizes information by when it is needed, so the current work remains easy to retrieve while older evidence stays available.
+
+| Layer | Content | Purpose |
+|---|---|---|
+| HOT — current state | Active requirements, priorities, current decisions, open questions and next action | Resume work accurately. |
+| WARM — decision history | Detailed reasoning, earlier versions, corrections, exceptions and indexed evidence | Understand what changed and why. |
+| COLD — original evidence | Original documents, exports, artifacts, code and archived conversations | Resolve disputes, reconstruct history and verify sources. |
+
+Each standardized workspace has six core documents:
+
+| Document | Function |
+|---|---|
+| Current State | Active objectives, status, priorities, exact stopping point and next action. |
+| Master Memory | Durable knowledge, requirements, facts, preferences, reasoning, rejected alternatives, corrections and results. |
+| Decision & Source Index | Sources, decision provenance, version changes, superseded requirements and evidence references. |
+| Operating Rules | Workspace authority, constraints, decision methods and acceptance criteria. |
+| Successor Chat Bootstrap Prompt | Instructions for initializing and testing a replacement conversation. |
+| Migration Manifest | Source inventory, handoff requirements, completeness and verification checks. |
+
+The system retains older records as history, distinguishes active and unresolved decisions, and uses the source appropriate to the task. Historical reconstruction may require an original archived record; current work requires the latest applicable authority. This preserves data lineage, or the ability to trace information back to its source.
+
+## Integration interfaces
+
+A demand record conveys who owns the work, its requirements, deadline, effort, dependencies, priority, readiness and status. The scheduling workspace checks these against available time and existing commitments. Project owners determine what work requires and whether it is complete.
+
+A cross-platform context package instead carries relevant requirements, source evidence, operating criteria and decision history to a delegated tool. Independent discovery, evaluation and implementation can occur in different environments while sharing the same applicable standards. The receiving tool's actual configuration is checked before replacement.
 
 ## Tools and their roles
 
 | Tool or record | Role |
 |---|---|
-| ChatGPT | Project workspaces, source review, coordination and verification. |
-| Claude | Delegated research, configuration updates and artifact preparation using versioned requirements. |
-| Markdown and text documents | Requirements, current state, rules, decisions, source indexes and handoffs. |
-| Canvas exports | Course requirements and calendar entries at a known date. |
-| Google Calendar | Scheduling destination for approved changes and subsequent read-back. |
-| Python and GitHub | Executable reference models, test data, version control and automated testing. |
+| ChatGPT | Specialized workspaces, source review, research, coordination and verification. |
+| Claude | Delegated research, opportunity screening, document preparation and configuration updates. |
+| Markdown and text records | Current requirements, durable knowledge, decision history, rules and handoffs. |
+| Canvas calendar exports | Dated academic requirements and source calendar records. |
+| Google Calendar and native task tools | Approved scheduling, reminders, monitoring and read-back. |
+| Excel, Word, PowerPoint and other selected tools | Produce and inspect deliverables in the environments suited to their actual use. |
+| GitHub and Python | Versioned public reference models, test inputs, reproducible results and automated checks. |
 
-I coordinate these tools through structured records, native capabilities and explicit handoffs.
+The connections operate through structured records, native tool capabilities and human-controlled handoffs.
 
-## Information architecture
+## Change control
 
-Information is organized by how it is used.
+A central update can affect several workspaces, but replacing a current configuration with an older revised copy can erase valid local changes. I designed a three-way reconciliation process:
 
-| Retrieval tier | Content | Purpose |
-|---|---|---|
-| HOT — current state | Active work, current decisions, open questions and the next action | Resume work accurately. |
-| WARM — decision history | Previous decisions, corrections, evidence indexes and replaced versions | Understand what changed and why. |
-| COLD — original evidence | Source documents, exports and archived conversations | Resolve disputes, check sources and recover missing context. |
+1. Identify the last accepted version.
+2. Inspect the actual version in use, including local decisions.
+3. Compare the approved changes with both versions.
 
-Each standardized workspace has six core documents:
+The process applies the intended change, preserves unrelated decisions, flags disagreements and verifies the saved result against the expected state. Connected systems are changed only when the impact review identifies a need.
 
-| Document | What it holds |
-|---|---|
-| Current State | Active requirements, status and next steps. |
-| Master Memory | Durable knowledge and detailed history. |
-| Decision & Source Index | Decision history, source references and corrections. |
-| Operating Rules | Requirements for how the workspace operates. |
-| Successor Chat Bootstrap Prompt | Instructions for initializing a replacement conversation. |
-| Migration Manifest | Source inventory, exact handoff point and recovery checks. |
+[Actual change evidence](REAL_CHANGE_EVIDENCE.md) · [C01 executable model](C01_CONFIGURATION_RECONCILIATION.md)
 
-Original sources are stored separately. The system retrieves relevant records when needed rather than loading the entire history into every task.
+## Continuity and controlled releases
 
-## Integration interfaces and change control
+The Universal Continuity Protocol, Playbook and Launcher Reference define how to establish, synchronize, recover and migrate workspaces. A handoff captures the exact point where work stopped, the outstanding request, constraints, available evidence and next authorized action.
 
-A demand record tells the scheduling workspace who owns the work, what is required, its deadline, estimated effort, dependencies, readiness and status. The scheduling workspace checks the current requirements against actual capacity before proposing or making an approved change.
+```mermaid
+flowchart LR
+    A["Recover original records"] --> B["Check current authority and stopping point"]
+    B --> C["Preserve history and rollback copies"]
+    C --> D["Prepare updated records"]
+    D --> E["Compare saved files with approved versions"]
+    E --> F["Test replacement conversation"]
+    F --> G{"Acceptance checks pass?"}
+    G -->|Yes| H["Approve activation"]
+    G -->|No| J["Repair specific failure"]
+    J --> D
+```
 
-Changes across projects require special care: a new central update may be based on an earlier version and could overwrite valid decisions made locally. I designed a three-way reconciliation process that compares:
+When an interrupted operation has uncertain status, the system first checks what actually occurred and resumes verified unfinished work. A recovered conversation may still misinterpret a request; the B01 incident led to a separate control for selecting the right historical point and action scope.
 
-1. The last accepted version (baseline).
-2. The actual version in use (destination).
-3. The approved changes.
+## Verification and improvement
 
-The process applies the intended changes, preserves unrelated decisions and flags conflicts for review. The updated record is read back and compared against the expected result. Connected systems are changed only where the impact review shows it is needed.
+The framework keeps proposed, approved, scheduled, started, completed, verified and independently mastered states distinct. Each type of work has appropriate acceptance checks, such as source completeness, calculation accuracy, file integrity, interactive behavior or visual legibility.
 
-[Follow the real change](REAL_CHANGE_EVIDENCE.md) · [Try the C01 reconciliation model](C01_CONFIGURATION_RECONCILIATION.md)
+Actual failures feed back into operating rules. The November quality review and subsequent correction of the cross-platform configuration process are examples. [Operating capabilities](OPERATING_CAPABILITIES.md) · [Operational cases](OPERATIONAL_CASE_STUDIES.md)
 
-## Continuity and recovery
-
-A handoff records where the substantive work stopped, what remains open, what action is authorized, the relevant constraints and which sources support the next step. Recovery checks which actions were completed, which remain open and which are uncertain, so completed work is not blindly repeated.
-
-The [B01 incident](B01_FAILURE_AND_RECOVERY.md) revealed that preserving records alone was insufficient: the assistant had the information but resumed the wrong task. I corrected how historical requests are interpreted and how the scope of the next action is determined. The [operational case studies](OPERATIONAL_CASE_STUDIES.md) cover later recovery and activation checks.
-
-## Status and verification
-
-The system tracks proposed, authorized, scheduled, completed and verified work as distinct states. For example, saving a calendar block confirms that time was scheduled; confirming the task itself requires separate evidence.
-
-Three synthetic Python models demonstrate the key controls:
-
-- [A01](A01_WORKFLOW.md): deadline validation, scheduling, approval and in-memory read-back.
-- [B01](B01_FAILURE_AND_RECOVERY.md): selecting the correct historical checkpoint and checking the authorized action.
-- [C01](C01_CONFIGURATION_RECONCILIATION.md): preserving local decisions when applying an approved configuration change and comparing the supplied read-back.
-
-[Operational cases](OPERATIONAL_CASE_STUDIES.md) · [Evidence and methodology](EVIDENCE_AND_METHODOLOGY.md) · [Project README](../README.md)
+Three Python reference models demonstrate deadline coordination ([A01](A01_WORKFLOW.md)), context selection ([B01](B01_FAILURE_AND_RECOVERY.md)) and configuration reconciliation ([C01](C01_CONFIGURATION_RECONCILIATION.md)). [Evidence and methodology](EVIDENCE_AND_METHODOLOGY.md) · [README](../README.md)
