@@ -53,6 +53,10 @@ def _valid_day(value: str) -> bool:
 
 def _parse_block(block: CalendarBlock) -> tuple[datetime, datetime] | None:
     try:
+        # Reservations require a date and time, not a date-only deadline.
+        for value in (block.start, block.end):
+            if not isinstance(value, str) or len(value) < 16 or value[10] not in ('T', ' '):
+                return None
         start = datetime.fromisoformat(block.start)
         end = datetime.fromisoformat(block.end)
         if (
