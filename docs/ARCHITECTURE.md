@@ -119,6 +119,6 @@ When an interrupted operation has uncertain status, the system first checks what
 
 The framework keeps proposed, approved, scheduled, started, completed, verified and independently mastered states distinct. Each type of work has appropriate acceptance checks, such as source completeness, calculation accuracy, file integrity, interactive behavior or visual legibility.
 
-Actual failures feed back into operating rules. The November quality review and subsequent correction of the cross-platform configuration process are examples. [Operating capabilities](OPERATING_CAPABILITIES.md) · [Operational cases](OPERATIONAL_CASE_STUDIES.md)
+Actual failures feed back into operating rules. The November quality review and subsequent correction of the cross-platform configuration process are examples. [Operating records](OPERATING_RECORDS.md) · [Operating capabilities](OPERATING_CAPABILITIES.md) · [Operational cases](OPERATIONAL_CASE_STUDIES.md)
 
 Three Python reference models demonstrate deadline coordination ([A01](A01_WORKFLOW.md)), context selection ([B01](B01_FAILURE_AND_RECOVERY.md)) and configuration reconciliation ([C01](C01_CONFIGURATION_RECONCILIATION.md)). [Evidence and methodology](EVIDENCE_AND_METHODOLOGY.md) · [README](../README.md)
