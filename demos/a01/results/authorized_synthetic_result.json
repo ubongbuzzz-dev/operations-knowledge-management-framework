@@ -42,8 +42,8 @@
   "task_status": "NOT_COMPLETED",
   "existing_preserved": true,
   "events": [
-    "Verified owner revision 2 selected; old deadline retained as history",
-    "In-memory calendar write read back and matched exactly"
+    "Selected verified owner revision 2: 2026-11-18. The original deadline is retained in the report.",
+    "The saved in-memory calendar matches the expected result exactly."
   ],
   "status": "SYNTHETIC_COMMIT_VERIFIED"
 }
