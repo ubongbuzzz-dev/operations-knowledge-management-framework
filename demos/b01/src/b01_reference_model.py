@@ -1,7 +1,6 @@
-"""B01: a deliberately narrow continuation and authorization decision table.
+"""B01: select the correct point in earlier work and check the scope of approval.
 
-The model tests wording against a known, fictionalized continuity incident.
-It does not interpret arbitrary natural language or act on external accounts.
+Uses a decision table for specific request types based on a real incident.
 """
 from __future__ import annotations
 
@@ -22,21 +21,38 @@ class Context:
     requested_action: str | None = None
 
 
+TOPIC_LABELS = {
+    "UCP_VALIDATION": "Continuity protocol review",
+    "APG_POST_DESIGN_EXECUTION": "Earlier professional-development work",
+    "APG_AFTER_PROTOCOL": "Professional-development work after the protocol discussion",
+    "APG_CURRENT_LEAD": "Current professional-development topic",
+    "SCHEDULER_HANDOFF_STATUS": "Scheduling handoff review",
+}
+
+
 def _result(status: str, topic: str | None = None, action: str = "NONE") -> dict:
+    label = TOPIC_LABELS.get(topic, topic)
+    if status == "CONTEXT_RESOLVED":
+        notes = (
+            "The supplied approval matches the selected topic and requested action."
+            if action == "USER_AUTHORIZED_SCOPE_ONLY"
+            else "The topic is selected for review. Further actions require specific approval."
+        )
+    elif status == "NEW_REQUEST":
+        notes = "This is new work. Check its requirements and approval before execution."
+    else:
+        notes = "The requested work is unclear or outside these rules. Clarify before proceeding."
     return {
         "status": status,
         "topic": topic,
+        "topic_label": label,
         "permitted_action": action,
-        "notes": (
-            "A historical reference does not authorize unrelated external actions."
-            if status == "CONTEXT_RESOLVED"
-            else "Use the user's present request and its actual authorization boundaries."
-        ),
+        "notes": notes,
     }
 
 
 def _resolved(topic: str, context: Context) -> dict:
-    # Structured scope comes from an upstream authorization decision, not text matching.
+    # Approval is supplied separately; request wording alone does not grant it.
     scope_matches = (
         context.authorized_topic == topic
         and isinstance(context.authorized_action, str)
@@ -51,14 +67,14 @@ def _resolved(topic: str, context: Context) -> dict:
 
 
 def select_resume_topic(request: str, context: Context) -> dict:
-    """Apply explicit, ordered rules to avoid choosing a nearby wrong thread.
+    """Apply the rules in order to select the intended work.
 
     Decision table:
       1. An explicit new work request is not a continuation request.
       2. A named historical point wins over generic recent-work context.
-      3. 'After the protocol' needs a known post-protocol anchor.
+      3. 'After the protocol' requires a known point after that discussion.
       4. A specified scheduler handoff is its own topic.
-      5. An unspecified continuation uses selected context only if unambiguous.
+      5. A general continuation uses the selected topic when it is clear.
       6. Otherwise clarify without acting.
     """
     q = " ".join(request.casefold().split())
@@ -136,6 +152,6 @@ def run_fixture(path: str) -> list[dict]:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("fixture")
+    parser.add_argument("fixture", help="Path to the JSON request cases")
     args = parser.parse_args()
     print(json.dumps({"scenarios": run_fixture(args.fixture)}, indent=2))
