@@ -1,5 +1,5 @@
 {
-  "description": "Independent plain-language regression cases for B01; fictional context identifiers.",
+  "description": "Request examples and expected decisions for context selection and approval.",
   "cases": [
     {
       "name": "original parent literal end",
