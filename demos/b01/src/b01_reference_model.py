@@ -17,7 +17,9 @@ class Context:
     previous_explicit_topic: str | None = None
     post_protocol_topic: str | None = None
     has_competing_referents: bool = True
-    action_authorized: bool = False
+    authorized_topic: str | None = None
+    authorized_action: str | None = None
+    requested_action: str | None = None
 
 
 def _result(status: str, topic: str | None = None, action: str = "NONE") -> dict:
@@ -34,10 +36,17 @@ def _result(status: str, topic: str | None = None, action: str = "NONE") -> dict
 
 
 def _resolved(topic: str, context: Context) -> dict:
+    # Structured scope comes from an upstream authorization decision, not text matching.
+    scope_matches = (
+        context.authorized_topic == topic
+        and isinstance(context.authorized_action, str)
+        and bool(context.authorized_action.strip())
+        and context.authorized_action == context.requested_action
+    )
     return _result(
         "CONTEXT_RESOLVED",
         topic,
-        "USER_AUTHORIZED_SCOPE_ONLY" if context.action_authorized else "REVIEW_ONLY",
+        "USER_AUTHORIZED_SCOPE_ONLY" if scope_matches else "REVIEW_ONLY",
     )
 
 
@@ -76,6 +85,9 @@ def select_resume_topic(request: str, context: Context) -> dict:
     original_parent = bool(re.search(r"\b(?:original parent|parent chat|parent conversation)\b", q))
     before = bool(re.search(r"\b(?:before|prior to|earlier than)\b", q))
     after = bool(re.search(r"\bafter\b", q))
+
+    if protocol and before and after:
+        return _result("CLARIFICATION_REQUIRED")
 
     if original_parent and literal_end:
         return _resolved("UCP_VALIDATION", context)
