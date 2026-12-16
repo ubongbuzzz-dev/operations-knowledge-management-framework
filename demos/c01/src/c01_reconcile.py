@@ -1,7 +1,6 @@
-"""C01: reconcile a small configuration without overwriting local decisions.
+"""C01: apply approved configuration changes while preserving local decisions.
 
-Synthetic flat records only. No external writes; an independently supplied
-observed result can be compared with the proposed configuration.
+Uses synthetic flat records to propose changes and check a supplied result.
 """
 from __future__ import annotations
 
@@ -29,7 +28,7 @@ def _display(value):
 
 
 def reconcile(baseline, destination, approved):
-    """Compare full baseline/approved snapshots; apply only their delta.
+    """Compare the last accepted configuration with the approved revision.
 
     Preserve local changes unless they conflict with an approved change to the
     same field. Any conflict blocks the entire proposed merge.
@@ -65,9 +64,9 @@ def reconcile(baseline, destination, approved):
 
 
 def verify_observed(proposal, observed):
-    """Compare supplied read-back with the planned candidate.
+    """Compare the supplied observed record with the proposed configuration.
 
-    This checks supplied data, not persistence, write authorization or a live API.
+    Saving the configuration and authorizing the change are separate operations.
     """
     if proposal.get("status") not in ("PROPOSAL_READY", "NO_CHANGE_REQUIRED"):
         return {"status": "NOT_VERIFIABLE", "mismatched_fields": []}
@@ -91,6 +90,6 @@ def run_fixture(path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("fixture")
+    parser.add_argument("fixture", help="Path to the JSON configuration versions")
     args = parser.parse_args()
     print(json.dumps(run_fixture(args.fixture), indent=2))
