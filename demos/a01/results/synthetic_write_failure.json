@@ -29,8 +29,8 @@
   "task_status": "NOT_COMPLETED",
   "existing_preserved": true,
   "events": [
-    "Verified owner revision 2 selected; old deadline retained as history",
-    "Simulated write failed; no committed blocks reported"
+    "Selected verified owner revision 2: 2026-11-18. The original deadline is retained in the report.",
+    "The simulated save failed. No proposed blocks were added."
   ],
   "status": "WRITE_FAILED_NO_COMMIT"
 }
