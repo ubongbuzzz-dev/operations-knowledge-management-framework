@@ -16,6 +16,7 @@ The rule requires the assistant to identify the point the user actually means, r
 
 | Request type | Model behavior |
 |---|---|
+| Says not to return to earlier work or perform a recognized action | Ask for clarification rather than treating the negative instruction as approval. |
 | Names a particular point in conversation history | Select that point; review it unless a specific action is authorized. |
 | Says **before** a protocol discussion | Select the earlier work checkpoint |
 | Refers to both before and after the protocol discussion | Ask for clarification; no action |
