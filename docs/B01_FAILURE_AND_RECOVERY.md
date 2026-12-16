@@ -1,42 +1,40 @@
 # B01 | Recovering the correct work after a context-selection failure
 
-**Real incident, separate fictional rule demonstration.** In November 2026, a conversation had accumulated several stopping points: ongoing professional-development work, a later discussion about a continuity protocol, and a migration handoff. When asked to return to work from **before** the protocol discussion, the assistant resumed an unrelated task. After correction, it narrowed the request to one scheduling handoff. The records were available; **selection and interpretation failed**.
+**Real incident and a synthetic Python example.** In November 2026, a long-running conversation contained ongoing professional-development work, a later discussion about the rules for maintaining continuity, and a handoff to a replacement conversation. I asked to return to the work from **before** the discussion of those rules. The assistant resumed an unrelated task, then narrowed the request to a scheduling handoff. It had the records but interpreted my request incorrectly.
 
 ## What the incident changed
 
-The corrective November 4 record distinguished three anchors: the literal end of the original conversation, the earlier substantive work checkpoint, and the later migration-administration exchange. It also required that returning to a topic **not be treated as authorization for an unrelated action**.
+I corrected the rules to distinguish three points in the conversation: its actual ending, the earlier project work, and the later discussion about transferring records. I also separated choosing a topic from authorizing a particular action.
 
 A short extract from the actual November 4 corrective record (no private task content reproduced):
 
 > A bare “continue where we left off” must use the user's *immediate conversational referent*, not blindly select the newest line of the historical source.
 
-The excerpt documents a corrective operating rule established after the observed failure.
+The rule requires the assistant to identify the point the user actually means, rather than simply selecting the latest entry.
 
 ## Decision table in the companion model
 
 | Request type | Model behavior |
 |---|---|
-| Names a particular point in conversation history | Resolve that point; default to review, not external action |
+| Names a particular point in conversation history | Select that point; review it unless a specific action is authorized. |
 | Says **before** a protocol discussion | Select the earlier work checkpoint |
-| Contains both before and after protocol anchors | Ask for clarification; no action |
-| Says **after** a protocol discussion | Use a known post-protocol checkpoint, otherwise clarify—never silently substitute *before* |
-| Names a scheduler handoff | Return the distinct scheduler status topic |
-| Says “continue” without a clear referent | Use a uniquely selected current context or ask which one |
+| Refers to both before and after the protocol discussion | Ask for clarification; no action |
+| Says **after** a protocol discussion | Use a known point after the discussion or ask for clarification. |
+| Names a scheduler handoff | Select the scheduling handoff for review. |
+| Says “continue” without naming a topic | Use the clearly selected current topic or ask which one. |
 | Makes a **new** request such as “Update my resume” | Classify as new work, not “resume the old conversation” |
 
-The companion [Python decision model](../demos/b01/src/b01_reference_model.py) deliberately uses a few bounded textual rules. It demonstrates **explicit decision precedence and action scope** through a bounded set of request types. The independent [plain-language fixture](../demos/b01/fixtures/b01_synthetic_cases.json) includes the incident's natural wording, challenging before/after variations, ambiguous references, and new-task false positives.
+The [Python model](../demos/b01/src/b01_reference_model.py) applies these rules in a defined order so a specific request takes priority over a general continuation request. The [test cases](../demos/b01/fixtures/b01_synthetic_cases.json) include wording from the incident, before/after variations, ambiguous requests and new tasks that could be misread as requests to continue.
 
 ## Interpreting the output
 
-The historical labels are bounded case identifiers: `UCP_VALIDATION` means protocol validation; `APG_POST_DESIGN_EXECUTION` means the earlier professional-development work checkpoint; `SCHEDULER_HANDOFF_STATUS` means the scheduling handoff review. Other supplied context labels identify selected checkpoints.
+The output uses these topic identifiers: `UCP_VALIDATION` means protocol validation; `APG_POST_DESIGN_EXECUTION` means the earlier professional-development work checkpoint; `SCHEDULER_HANDOFF_STATUS` means the scheduling handoff review. Other supplied context labels identify selected checkpoints.
 
-The structured context can carry an authorized topic, authorized action and requested action. Permission is reported only when both topic and action match; otherwise a resolved historical request is review-only. This model does not infer actual authorization from text or perform actions. New-request classification is routing only, not approval for execution.
+The model checks the authorized topic and action against the selected topic and requested action. Both must match before it reports permission to proceed. Otherwise, it permits review only. It uses supplied authorization records; classifying a new request simply identifies it as new work.
 
-## What the evidence establishes
+## What the tests establish
 
-- **Historical:** A documented wrong-thread selection occurred despite preserved records; corrective rules were written.
-- **Reproducible:** The included local model can be checked against independently specified expected decisions.
-- **Validation scope:** The tests cover the included rule model and request cases; real successor behavior is assessed separately against actual conversations.
+The tests compare model decisions with separately specified expected results. They cover the included wording and rules; the operational case studies track the behavior of actual replacement conversations.
 
 Run the demonstration from the repository root:
 
