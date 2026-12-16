@@ -14,7 +14,7 @@ I designed and operate a system that keeps coursework, career development, leade
 |---|---|
 | Information architecture | Standardized 15 project workspace packages with 90 core documents for tracking decisions, managing work and recovering context. |
 | Data integration | Converted 334 unique course-calendar entries across eight courses into a structured, validated register. |
-| Resource coordination | Audited 292 calendar events and resolved scheduling conflicts to zero unintended overlaps at the October 21 verification checkpoint. |
+| Resource coordination | Audited 292 calendar events; the October 21 verification found zero unintended overlaps between executable timed commitments. |
 | Incident recovery | Restored 21,208- and 24,567-line archives; the December 13 replacement workspace passed a seven-check dry run before activation. |
 | Change management | Updated and verified 12 governing records across four workspaces, preserving prior records; reviewed 184 calendar events and found no further edits were needed for that change. |
 
