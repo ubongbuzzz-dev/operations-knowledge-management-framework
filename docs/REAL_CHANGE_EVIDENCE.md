@@ -12,9 +12,9 @@ I approved a change to the data source for a planned analytics project: use a pu
 
 The demand record kept the existing time allocations and requirements for starting project work. Only the data-source requirement changed.
 
-## 2. Current-state representation (HOT)
+## 2. Record the new requirement while preserving current progress
 
-**Source: one receiving technical-learning owner's Current State, December 13, 2026 (v13).**
+**Source: technical-learning workspace Current State, December 13, 2026 (v13).**
 
 > Retain direct local decisions and all prior evidence.
 
@@ -30,15 +30,15 @@ The updated record established the new data-source requirement while keeping the
 
 An earlier configuration update had dropped an approved exception because it used an older version. I corrected the process to compare the last accepted version, the actual version in use and the approved changes before updating any record.
 
-**Source: receiving technical-learning owner's Operating Rules, December 13, 2026 (v8).**
+**Source: technical-learning workspace Operating Rules, December 13, 2026 (v8).**
 
 > Keep all local competency/evidence standards, instructional autonomy, access, privacy, independent execution and actual prerequisite gates.
 
 Each learning workspace retained control of its lessons, progress and competency requirements.
 
-## 4. Dependency and verification receipt
+## 4. Verify the updated records and check connected schedules
 
-**Source: central Decision & Source Index, December 13, 2026, verified targeted cross-workspace learning alignment.**
+**Source: central Decision & Source Index, December 13, 2026, recorded verification of the learning-system updates.**
 
 > All twelve independently retrieved new files match staged bytes and retain all 871,101 pre-update bytes exactly as suffixes; one canonical file per path, no duplicates.
 
