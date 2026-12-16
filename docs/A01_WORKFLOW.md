@@ -44,4 +44,6 @@ python demos/a01/src/a01_simulation.py demos/a01/fixtures/a01_fictional_scenario
 python demos/a01/src/a01_simulation.py demos/a01/fixtures/a01_fictional_scenario.json --authorized --commit --readback-fail
 ```
 
-The model focuses on **decision and status integrity** in a defined, single-day scheduling window. [Architecture](ARCHITECTURE.md) · [Evidence boundaries](EVIDENCE_AND_METHODOLOGY.md).
+The fixture's `needed_minutes` controls the requested duration. Inputs are naive local timestamps aligned to whole minutes; sub-minute values are rejected instead of rounded. Source verification must be a real Boolean.
+
+[Visual walkthrough](VISUAL_WALKTHROUGH.md) · The model focuses on **decision and status integrity** in a defined, single-day scheduling window. [Architecture](ARCHITECTURE.md) · [Evidence boundaries](EVIDENCE_AND_METHODOLOGY.md).
