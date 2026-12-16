@@ -65,6 +65,39 @@ class B01Tests(unittest.TestCase):
         self.assertEqual(results[0]["request"], self.cases[0]["request"])
         self.assertNotIn("expected_status", results[0])
 
+    def test_competing_before_after_anchors_require_clarification(self):
+        result = select_resume_topic(
+            "Go back to before the protocol discussion or after it",
+            Context(selected_topic="APG_CURRENT_LEAD", post_protocol_topic="APG_AFTER_PROTOCOL"),
+        )
+        self.assertEqual(result["status"], "CLARIFICATION_REQUIRED")
+        self.assertEqual(result["permitted_action"], "NONE")
+
+    def test_authorization_cannot_transfer_to_different_topic(self):
+        result = select_resume_topic(
+            "Go back to what we were doing before the protocol discussion",
+            Context(authorized_topic="SCHEDULER_HANDOFF_STATUS",
+                    authorized_action="review_approved_plan",
+                    requested_action="review_approved_plan"),
+        )
+        self.assertEqual(result["permitted_action"], "REVIEW_ONLY")
+
+    def test_authorization_cannot_transfer_to_different_action(self):
+        result = select_resume_topic(
+            "Go back to what we were doing before the protocol discussion",
+            Context(authorized_topic="APG_POST_DESIGN_EXECUTION",
+                    authorized_action="review_approved_plan",
+                    requested_action="change_calendar"),
+        )
+        self.assertEqual(result["permitted_action"], "REVIEW_ONLY")
+
+    def test_absent_scope_cannot_authorize(self):
+        result = select_resume_topic(
+            "Go back to what we were doing before the protocol discussion",
+            Context(authorized_topic="APG_POST_DESIGN_EXECUTION"),
+        )
+        self.assertEqual(result["permitted_action"], "REVIEW_ONLY")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
