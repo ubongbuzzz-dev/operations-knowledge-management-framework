@@ -51,6 +51,8 @@ These cases describe real work performed in my AI-assisted operational environme
 
 **Business relevance.** This illustrates requirements management, stakeholder/owner coordination, change-impact analysis, configuration preservation and verification at the implementation boundary. The review covers that specific change and calendar window, not every possible downstream system. The absence of a required edit is a valid impact-assessment result, not evidence of a new deployment.
 
+**Related evidence and executable example:** [Real evidence chain](REAL_CHANGE_EVIDENCE.md) · [C01 configuration reconciliation](C01_CONFIGURATION_RECONCILIATION.md).
+
 ## Common design principles
 
 Across these cases, I identified problems, defined requirements and acceptance criteria, designed controls, directed AI-assisted implementation and reviewed the outcomes. The operating environment uses native tools and structured documents; the public models demonstrate bounded mechanisms rather than the complete real system.
