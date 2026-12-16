@@ -6,8 +6,9 @@
       "result": {
         "status": "CONTEXT_RESOLVED",
         "topic": "UCP_VALIDATION",
+        "topic_label": "Continuity protocol review",
         "permitted_action": "REVIEW_ONLY",
-        "notes": "A historical reference does not authorize unrelated external actions."
+        "notes": "The topic is selected for review. Further actions require specific approval."
       }
     },
     {
@@ -16,8 +17,9 @@
       "result": {
         "status": "CONTEXT_RESOLVED",
         "topic": "UCP_VALIDATION",
+        "topic_label": "Continuity protocol review",
         "permitted_action": "REVIEW_ONLY",
-        "notes": "A historical reference does not authorize unrelated external actions."
+        "notes": "The topic is selected for review. Further actions require specific approval."
       }
     },
     {
@@ -26,8 +28,9 @@
       "result": {
         "status": "CONTEXT_RESOLVED",
         "topic": "APG_POST_DESIGN_EXECUTION",
+        "topic_label": "Earlier professional-development work",
         "permitted_action": "REVIEW_ONLY",
-        "notes": "A historical reference does not authorize unrelated external actions."
+        "notes": "The topic is selected for review. Further actions require specific approval."
       }
     },
     {
@@ -36,8 +39,9 @@
       "result": {
         "status": "CONTEXT_RESOLVED",
         "topic": "APG_POST_DESIGN_EXECUTION",
+        "topic_label": "Earlier professional-development work",
         "permitted_action": "REVIEW_ONLY",
-        "notes": "A historical reference does not authorize unrelated external actions."
+        "notes": "The topic is selected for review. Further actions require specific approval."
       }
     },
     {
@@ -46,8 +50,9 @@
       "result": {
         "status": "CONTEXT_RESOLVED",
         "topic": "APG_POST_DESIGN_EXECUTION",
+        "topic_label": "Earlier professional-development work",
         "permitted_action": "REVIEW_ONLY",
-        "notes": "A historical reference does not authorize unrelated external actions."
+        "notes": "The topic is selected for review. Further actions require specific approval."
       }
     },
     {
@@ -56,8 +61,9 @@
       "result": {
         "status": "CLARIFICATION_REQUIRED",
         "topic": null,
+        "topic_label": null,
         "permitted_action": "NONE",
-        "notes": "Use the user's present request and its actual authorization boundaries."
+        "notes": "The requested work is unclear or outside these rules. Clarify before proceeding."
       }
     },
     {
@@ -66,8 +72,9 @@
       "result": {
         "status": "CONTEXT_RESOLVED",
         "topic": "APG_AFTER_PROTOCOL",
+        "topic_label": "Professional-development work after the protocol discussion",
         "permitted_action": "REVIEW_ONLY",
-        "notes": "A historical reference does not authorize unrelated external actions."
+        "notes": "The topic is selected for review. Further actions require specific approval."
       }
     },
     {
@@ -76,8 +83,9 @@
       "result": {
         "status": "NEW_REQUEST",
         "topic": null,
+        "topic_label": null,
         "permitted_action": "USER_REQUESTED_SCOPE_ONLY",
-        "notes": "Use the user's present request and its actual authorization boundaries."
+        "notes": "This is new work. Check its requirements and approval before execution."
       }
     },
     {
@@ -86,8 +94,9 @@
       "result": {
         "status": "NEW_REQUEST",
         "topic": null,
+        "topic_label": null,
         "permitted_action": "USER_REQUESTED_SCOPE_ONLY",
-        "notes": "Use the user's present request and its actual authorization boundaries."
+        "notes": "This is new work. Check its requirements and approval before execution."
       }
     },
     {
@@ -96,8 +105,9 @@
       "result": {
         "status": "CONTEXT_RESOLVED",
         "topic": "SCHEDULER_HANDOFF_STATUS",
+        "topic_label": "Scheduling handoff review",
         "permitted_action": "REVIEW_ONLY",
-        "notes": "A historical reference does not authorize unrelated external actions."
+        "notes": "The topic is selected for review. Further actions require specific approval."
       }
     },
     {
@@ -106,8 +116,9 @@
       "result": {
         "status": "CLARIFICATION_REQUIRED",
         "topic": null,
+        "topic_label": null,
         "permitted_action": "NONE",
-        "notes": "Use the user's present request and its actual authorization boundaries."
+        "notes": "The requested work is unclear or outside these rules. Clarify before proceeding."
       }
     },
     {
@@ -116,8 +127,9 @@
       "result": {
         "status": "CONTEXT_RESOLVED",
         "topic": "APG_CURRENT_LEAD",
+        "topic_label": "Current professional-development topic",
         "permitted_action": "REVIEW_ONLY",
-        "notes": "A historical reference does not authorize unrelated external actions."
+        "notes": "The topic is selected for review. Further actions require specific approval."
       }
     },
     {
@@ -126,8 +138,9 @@
       "result": {
         "status": "CONTEXT_RESOLVED",
         "topic": "APG_POST_DESIGN_EXECUTION",
+        "topic_label": "Earlier professional-development work",
         "permitted_action": "REVIEW_ONLY",
-        "notes": "A historical reference does not authorize unrelated external actions."
+        "notes": "The topic is selected for review. Further actions require specific approval."
       }
     },
     {
@@ -136,8 +149,9 @@
       "result": {
         "status": "CONTEXT_RESOLVED",
         "topic": "APG_POST_DESIGN_EXECUTION",
+        "topic_label": "Earlier professional-development work",
         "permitted_action": "REVIEW_ONLY",
-        "notes": "A historical reference does not authorize unrelated external actions."
+        "notes": "The topic is selected for review. Further actions require specific approval."
       }
     },
     {
@@ -146,8 +160,9 @@
       "result": {
         "status": "CLARIFICATION_REQUIRED",
         "topic": null,
+        "topic_label": null,
         "permitted_action": "NONE",
-        "notes": "Use the user's present request and its actual authorization boundaries."
+        "notes": "The requested work is unclear or outside these rules. Clarify before proceeding."
       }
     },
     {
@@ -156,8 +171,9 @@
       "result": {
         "status": "CONTEXT_RESOLVED",
         "topic": "APG_POST_DESIGN_EXECUTION",
+        "topic_label": "Earlier professional-development work",
         "permitted_action": "USER_AUTHORIZED_SCOPE_ONLY",
-        "notes": "A historical reference does not authorize unrelated external actions."
+        "notes": "The supplied approval matches the selected topic and requested action."
       }
     },
     {
@@ -166,8 +182,9 @@
       "result": {
         "status": "CLARIFICATION_REQUIRED",
         "topic": null,
+        "topic_label": null,
         "permitted_action": "NONE",
-        "notes": "Use the user's present request and its actual authorization boundaries."
+        "notes": "The requested work is unclear or outside these rules. Clarify before proceeding."
       }
     },
     {
@@ -176,8 +193,9 @@
       "result": {
         "status": "CLARIFICATION_REQUIRED",
         "topic": null,
+        "topic_label": null,
         "permitted_action": "NONE",
-        "notes": "Use the user's present request and its actual authorization boundaries."
+        "notes": "The requested work is unclear or outside these rules. Clarify before proceeding."
       }
     }
   ]
