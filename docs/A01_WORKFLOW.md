@@ -44,6 +44,6 @@ python demos/a01/src/a01_simulation.py demos/a01/fixtures/a01_fictional_scenario
 python demos/a01/src/a01_simulation.py demos/a01/fixtures/a01_fictional_scenario.json --authorized --commit --readback-fail
 ```
 
-The fixture's `needed_minutes` controls the requested duration. Inputs use local timestamps without timezone offsets, aligned to whole minutes. Values containing seconds or fractions of seconds are rejected instead of rounded. Source verification must be a Boolean (`true` or `false`).
+The fixture's `needed_minutes` controls the requested duration. Calendar blocks require an explicit date and clock time (YYYY-MM-DDTHH:MM or a space instead of T), without timezone offsets. Zero seconds are accepted; nonzero seconds or fractions are rejected instead of rounded. Date-only records belong in the deadline register, not the timed calendar. Source verification must be a Boolean (`true` or `false`).
 
 [Visual walkthrough](VISUAL_WALKTHROUGH.md) · [Architecture](ARCHITECTURE.md) · [Evidence and methodology](EVIDENCE_AND_METHODOLOGY.md)
