@@ -50,4 +50,8 @@ Each link opens a saved JSON result checked by the automated tests. See [A01](A0
 
 The calendar can confirm that work has been scheduled. The project owner separately confirms whether the work is complete.
 
+## Explore the other controls
+
+[B01: Select the correct earlier work](B01_FAILURE_AND_RECOVERY.md) shows how different requests lead to review, clarification or a new task. [C01: Reconcile configurations](C01_CONFIGURATION_RECONCILIATION.md) compares successful reconciliation with a conflict that blocks the proposal.
+
 [Back to README](../README.md)
