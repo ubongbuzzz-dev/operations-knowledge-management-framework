@@ -22,11 +22,13 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Compile the example modules
-        run: python -m compileall -q demos/a01/src demos/b01/src
+        run: python -m compileall -q demos/a01/src demos/b01/src demos/c01/src
       - name: A01 unit and edge-case tests
         run: python -m unittest discover -s demos/a01/tests -v
       - name: B01 case-based and regression tests
         run: python -m unittest discover -s demos/b01/tests -v
+      - name: C01 configuration reconciliation tests
+        run: python -m unittest discover -s demos/c01/tests -v
       - name: Verify committed JSON snapshots against executed model output
         run: |
           python - <<'PY'
@@ -71,3 +73,4 @@ jobs:
         run: |
           python demos/a01/src/a01_simulation.py demos/a01/fixtures/a01_fictional_scenario.json --authorized --commit > /dev/null
           python demos/b01/src/b01_reference_model.py demos/b01/fixtures/b01_synthetic_cases.json > /dev/null
+          python demos/c01/src/c01_reconcile.py demos/c01/fixtures/c01_synthetic_case.json > /dev/null
