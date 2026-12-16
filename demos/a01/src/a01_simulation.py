@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from dataclasses import asdict, dataclass
 from datetime import date, datetime, timedelta
 
@@ -53,6 +54,12 @@ def _valid_day(value: str) -> bool:
 
 def _parse_block(block: CalendarBlock) -> tuple[datetime, datetime] | None:
     try:
+        # A calendar block needs a date AND a clock time. A date alone is a
+        # deadline marker, not a timed commitment.
+        timed = r"[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}(?::00(?:\.0+)?)?"
+        if not all(isinstance(value, str) and re.fullmatch(timed, value)
+                   for value in (block.start, block.end)):
+            return None
         start = datetime.fromisoformat(block.start)
         end = datetime.fromisoformat(block.end)
         if (
