@@ -105,6 +105,23 @@ class B01Tests(unittest.TestCase):
         )
         self.assertEqual(result["permitted_action"], "REVIEW_ONLY")
 
+    def test_negative_instructions_cannot_select_prohibited_work(self):
+        for request in [
+            "Do not go back before the protocol discussion.",
+            "Please don't resume the earlier work",
+            "Never continue where we left off",
+            "Do not update my resume",
+            "I said not to return before the protocol discussion",
+            "Please don’t go back to the scheduler handoff",
+        ]:
+            with self.subTest(request=request):
+                result = select_resume_topic(
+                    request, Context(selected_topic="APG_POST_DESIGN_EXECUTION")
+                )
+                self.assertEqual(result["status"], "CLARIFICATION_REQUIRED")
+                self.assertIsNone(result["topic"])
+                self.assertEqual(result["permitted_action"], "NONE")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
