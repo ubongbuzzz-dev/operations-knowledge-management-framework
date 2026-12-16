@@ -70,7 +70,7 @@ def select_resume_topic(request: str, context: Context) -> dict:
     """Apply the rules in order to select the intended work.
 
     Decision table:
-      1. An explicit new work request is not a continuation request.
+      1. Negative action instructions require clarification; explicit new work is separate.
       2. A named historical point wins over generic recent-work context.
       3. 'After the protocol' requires a known point after that discussion.
       4. A specified scheduler handoff is its own topic.
@@ -79,6 +79,16 @@ def select_resume_topic(request: str, context: Context) -> dict:
     """
     q = " ".join(request.casefold().split())
     if not q:
+        return _result("CLARIFICATION_REQUIRED")
+
+    # Negative instructions are not positive requests. Ask for clarification
+    # instead of guessing the intended alternative.
+    negated_action = re.search(
+        r"\b(?:do not|don't|don’t|never|not)\s+(?:\w+\s+){0,2}"
+        r"(?:resume|continue|pick up|return|go back|update|edit|send|delete|schedule)\b",
+        q,
+    )
+    if negated_action:
         return _result("CLARIFICATION_REQUIRED")
 
     # A document titled 'resume' is not the verb 'resume a conversation'.
