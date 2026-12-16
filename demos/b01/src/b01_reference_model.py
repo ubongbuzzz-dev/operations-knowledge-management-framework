@@ -81,6 +81,11 @@ def select_resume_topic(request: str, context: Context) -> dict:
     if not q:
         return _result("CLARIFICATION_REQUIRED")
 
+    # These limited rules cannot reliably interpret negated or qualified
+    # instructions. Ask for clarification rather than selecting a forbidden topic.
+    if re.search(r"\b(?:not|never|avoid|stop|don['’]t|dont)\b", q):
+        return _result("CLARIFICATION_REQUIRED")
+
     # A document titled 'resume' is not the verb 'resume a conversation'.
     new_work = re.match(
         r"^(?:please\s+|can you\s+|could you\s+)?"
