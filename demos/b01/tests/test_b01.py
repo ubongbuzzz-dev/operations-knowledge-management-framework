@@ -105,6 +105,26 @@ class B01Tests(unittest.TestCase):
         )
         self.assertEqual(result["permitted_action"], "REVIEW_ONLY")
 
+    def test_negative_instructions_do_not_select_a_forbidden_topic(self):
+        for request in [
+            "Do not go back before the protocol discussion.",
+            "Don't return to APG after UCP.",
+            "Don’t check the scheduler handoff.",
+            "Never resume the parent chat at its final message.",
+            "Do not update my resume.",
+            "Avoid returning to the earlier work.",
+        ]:
+            with self.subTest(request=request):
+                result = select_resume_topic(request, Context(
+                    selected_topic="APG_CURRENT_LEAD",
+                    authorized_topic="APG_POST_DESIGN_EXECUTION",
+                    authorized_action="review_approved_plan",
+                    requested_action="review_approved_plan",
+                ))
+                self.assertEqual(result["status"], "CLARIFICATION_REQUIRED")
+                self.assertIsNone(result["topic"])
+                self.assertEqual(result["permitted_action"], "NONE")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
