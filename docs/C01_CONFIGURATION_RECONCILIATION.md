@@ -14,9 +14,30 @@ The model compares all three versions and proposes only the approved change: use
 
 The comparison distinguishes an absent field from a null value, and Boolean values from integers. A separate check compares the proposed result with supplied read-back data and identifies missing, extra or changed fields.
 
+## Compare two possible results
+
+| Example | What happens | Saved result |
+|---|---|---|
+| Approved change; unrelated local changes | Proposes the public dataset and keeps the local checkpoint, hours and exception. The supplied read-back matches. | [Successful reconciliation](../demos/c01/results/reconciled_result.json) |
+| Both versions changed the data source differently | Reports the conflicting field and withholds the entire proposed configuration for review. | [Conflicting change](../demos/c01/results/conflict_result.json) |
+
+```mermaid
+flowchart TD
+    B["Last accepted version"] --> C["Compare each field"]
+    D["Current configuration"] --> C
+    A["Approved revision"] --> C
+    C --> Q{"Conflicting changes?"}
+    Q -->|Yes| H["Report conflict; no proposal"]
+    Q -->|No| P["Propose approved changes and retain local decisions"]
+    P --> V["Compare supplied read-back"]
+```
+
+GitHub Actions compares both saved JSON results against fresh executions.
+
 ```bash
 python -m unittest discover -s demos/c01/tests -v
 python demos/c01/src/c01_reconcile.py demos/c01/fixtures/c01_synthetic_case.json
+python demos/c01/src/c01_reconcile.py demos/c01/fixtures/c01_conflict_case.json
 ```
 
 This is a three-way reconciliation model for flat JSON records with scalar values (individual strings, integers, Booleans or nulls). It receives a complete approved revision of the baseline rather than a partial update. It produces a proposed configuration and checks supplied results; approval, saving and resolving business conflicts remain separate decisions in the operating framework.
