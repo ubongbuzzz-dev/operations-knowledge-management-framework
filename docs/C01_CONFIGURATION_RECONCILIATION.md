@@ -2,7 +2,7 @@
 
 **Synthetic example.** A project has approved a change to its data source. Since the last accepted version, a related workspace has updated its learning checkpoint, reduced its weekly hours and added an exception. Replacing the entire current configuration with the newly approved version would erase those local decisions.
 
-| Field | Accepted baseline | Actual destination | Approved baseline revision | Proposed result |
+| Field | Last accepted version | Current configuration | Approved revision | Proposed result |
 |---|---|---|---|---|
 | Data source | Legacy source | Legacy source | Public dataset | Public dataset |
 | Review required | Yes | Yes | Yes | Yes |
